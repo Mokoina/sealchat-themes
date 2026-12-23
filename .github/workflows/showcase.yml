@@ -1,0 +1,65 @@
+name: 工坊静态展厅
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, unpublished, deleted]
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 重新生成已启用的公开展厅
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: workshop-showcase
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'Mokoina/sealchat-themes' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 核对静态展示规则
+        run: node --test showcase/build.test.mjs
+      - name: 只读取已公开的正式作品
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node showcase/build.mjs
+      - id: gate
+        name: 检查公开开关
+        if: vars.PUBLISH_SHOWCASE == 'enabled' && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.refresh))
+        run: echo 'publish=yes' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.gate.outputs.publish == 'yes'
+        with:
+          path: ./_site
+          retention-days: 1
+  pages:
+    needs: check
+    if: vars.PUBLISH_SHOWCASE == 'enabled' && needs.check.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
