@@ -1,0 +1,49 @@
+name: 工坊作品分发
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: 处理已经通过审核且确认同步的版本。留空只检查连接
+        default: false
+
+permissions: {}
+concurrency:
+  group: workshop-distribution
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Mokoina/sealchat-themes' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 检查授权并分发
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          node --input-type=module <<'JS'
+          import {run} from './showcase/distribute.mjs';
+          import {collect} from './showcase/build.mjs';
+          try {
+            const summary=await run(process.env,fetch,{verifyOnly:process.env.PUBLISH!=='true'});
+            console.log('分发统计',summary);
+            if(summary.published)await collect(fetch,process.env.GH_TOKEN);
+            if(summary.failed)process.exitCode=1;
+          }catch{
+            console.error('未完成分发检查，请核对工坊连接和版本状态。');
+            process.exitCode=1;
+          }
+          JS
