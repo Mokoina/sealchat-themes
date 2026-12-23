@@ -13,12 +13,24 @@ on:
 
 permissions: {}
 concurrency:
-  group: workshop-showcase
+  group: workshop-showcase-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
+  # 发布事件的引用是标签。保留 Pages 只允许 main 部署的限制。
+  refresh:
+    if: github.repository == 'Mokoina/sealchat-themes' && github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: 从主分支重新生成展厅
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run showcase.yml --repo Mokoina/sealchat-themes --ref main -f refresh=true
   check:
-    if: github.repository == 'Mokoina/sealchat-themes' && (github.event_name == 'release' || github.ref == 'refs/heads/main')
+    if: github.repository == 'Mokoina/sealchat-themes' && github.event_name != 'release' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -42,7 +54,7 @@ jobs:
         run: node showcase/build.mjs
       - id: gate
         name: 检查公开开关
-        if: vars.PUBLISH_SHOWCASE == 'enabled' && (github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.refresh))
+        if: vars.PUBLISH_SHOWCASE == 'enabled' && github.event_name == 'workflow_dispatch' && inputs.refresh
         run: echo 'publish=yes' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.gate.outputs.publish == 'yes'
