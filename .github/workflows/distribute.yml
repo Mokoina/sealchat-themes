@@ -42,8 +42,9 @@ jobs:
             console.log('分发统计',summary);
             if(summary.published)await collect(fetch,process.env.GH_TOKEN);
             if(summary.failed)process.exitCode=1;
-          }catch{
-            console.error('未完成分发检查，请核对工坊连接和版本状态。');
+          }catch(error){
+            const code=/^(?:oidc-[a-z_-]+|workshop-http-[0-9]{3})$/.test(error.message)?error.message:'connection';
+            console.error('未完成分发检查，状态为',code);
             process.exitCode=1;
           }
           JS

@@ -117,11 +117,27 @@ async function identity(env,send){
 export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
   if(env.GITHUB_REPOSITORY!==repo||env.GITHUB_REF!=='refs/heads/main'||!env.GH_TOKEN||
      !['schedule','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME))fail('任务环境不符。');
-  const ticket=await identity(env,send);
+  let ticket;
+  try{ticket=await identity(env,send);}catch{fail('oidc-request');}
   const call=async payload=>{
     const r=await send(site+'/distribution',{method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+ticket},body:JSON.stringify(payload)});
-    if(!r.ok)fail('任务状态未核实。');
+    if(!r.ok){
+      // 只诊断固定的服务状态。绝不输出令牌、原始声明、地址参数、作品名或响应正文。
+      if(r.status===403){
+        let claims;
+        try{claims=JSON.parse(Buffer.from(ticket.split('.')[1],'base64url').toString());}catch{fail('oidc-format');}
+        const expected={iss:'https://token.actions.githubusercontent.com',aud:site+'/distribution',
+          repository:repo,repository_id:'1508029362',repository_owner_id:'78882804',repository_visibility:'public',
+          event_name:env.GITHUB_EVENT_NAME,ref:'refs/heads/main',ref_type:'branch',runner_environment:'github-hosted',
+          workflow_ref:repo+'/.github/workflows/distribute.yml@refs/heads/main'};
+        const field=Object.keys(expected).find(k=>claims[k]!==expected[k]);
+        if(field)fail('oidc-field-'+field);
+        if(claims.job_workflow_ref&&claims.job_workflow_ref!==expected.workflow_ref)fail('oidc-reusable');
+        if(claims.exp-claims.iat>1200||claims.exp*1000<=Date.now())fail('oidc-time');
+      }
+      fail('workshop-http-'+r.status);
+    }
     return r.json();
   };
   const jobs=(await call({action:'list'})).jobs;
