@@ -9,7 +9,7 @@
 点击**作品名**进入当前版，点击**历史版本**列里的版本号查看旧版。展开发布页的 **Assets**，下载以 `sealchat-` 开头的作品附件。两个 `Source code` 压缩包是仓库源码。
 
 <!-- workshop-catalog:start -->
-[主题展览](#主题展览)（34）　·　[人物卡模板](#人物卡模板)（1）　·　[小剧场](#小剧场)（1）
+[主题展览](#主题展览)（34）　·　[人物卡模板](#人物卡模板)（1）
 
 ### 主题展览
 
@@ -55,12 +55,6 @@
 | 作品 | 当前版本 | 公开署名 | 历史版本 |
 | --- | --- | --- | --- |
 | [万象唱片馆 · COC7 人物卡](https://github.com/Mokoina/sealchat-themes/releases/tag/work-dd3ab787-a2f4-49a2-93c0-23b37a7c6cac) | — | 纸上剧场工坊 | — |
-
-### 小剧场
-
-| 作品 | 当前版本 | 公开署名 | 历史版本 |
-| --- | --- | --- | --- |
-| [【测试】小剧场流程验收](https://github.com/Mokoina/sealchat-themes/releases/tag/work-32a15d90-1ad8-4f39-bd50-4eb8ba2a7139) | — | 纸上剧场工坊 | — |
 
 <!-- workshop-catalog:end -->
 
