@@ -1,0 +1,7 @@
+{
+  "name": "sealchat-workshop-release",
+  "private": true,
+  "dependencies": {
+    "yauzl": "3.4.0"
+  }
+}

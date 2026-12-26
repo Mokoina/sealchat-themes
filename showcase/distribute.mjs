@@ -3,10 +3,13 @@ import {createHash} from 'node:crypto';
 const fail=message=>{throw Error(message);};
 const repo='Mokoina/sealchat-themes';
 const digest=data=>createHash('sha256').update(new Uint8Array(data)).digest('hex');
+// JSON 与 ZIP 都可能用于多个展区。按审核记录校验，旧 TXT 只保留既有分发兼容。
+const suffixes={themes:['json'],cards:['html','htm'],extras:['txt','json','zip'],theater:['zip']};
+const supports=(group,ext)=>Object.hasOwn(suffixes,group)&&suffixes[group].includes(ext);
 export function assetFor(work){
   const extension=work.file?.filename.split('.').pop().toLowerCase();
   if(!work.community || !/^[a-f0-9-]{36}$/.test(work.id)|| !/^[a-f0-9]{64}$/.test(work.file?.sha256)||
-      !['json','html','htm','txt'].includes(extension))fail('这份稿件不支持分发。');
+      !supports(work.group,extension))fail('这份稿件不支持分发。');
   const tag='work-'+work.id;
   const name='sealchat-'+work.file.sha256.slice(0,16)+'.'+extension;
   return {tag,name,url:`https://github.com/${repo}/releases/download/${tag}/${name}`};
@@ -15,7 +18,7 @@ export function releaseNotes(work){
   const metadata={schema:'sealchat-v1',series:work.series||work.id,edition:work.edition||1,
     group:work.group,title:work.name,author:work.author,version:work.version||'',info:work.info||''};
   const ext=work.file.filename.split('.').pop().toLowerCase();
-  if(({json:'themes',htm:'cards',html:'cards',txt:'extras'})[ext]!==work.group||
+  if(!supports(work.group,ext)||
     !metadata.title||!metadata.author)fail('请核对分发信息。');
   const source=JSON.stringify(metadata).replace(/[`@<>]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
   return 'SHA-256 '+work.file.sha256+'\n\n```json\n'+source+'\n```';
@@ -30,7 +33,7 @@ export function releaseTitle(work){
   if(!Object.hasOwn(labels,work.group)||!name)fail('请核对发布标题。');
   return '【'+labels[work.group]+'】'+[name,version].filter(Boolean).join(' · ');
 }
-export async function distribute(work,data,{enabled,token,confirm,stillLive,send=fetch}={}){
+export async function distribute(work,data,{enabled,token,confirm,stillLive,send=fetch,onPublished,beforePublish}={}){
   if(enabled!=='release-enabled'||!token||!work.allowMirror||work.state!=='live'||work.report||
     confirm!==work.file.sha256||data.byteLength!==work.file.size||digest(data)!==confirm)fail('请核对文件、授权、审核状态及分发配置。');
   const {tag,name,url}=assetFor(work),notes=releaseNotes(work),title=releaseTitle(work);
@@ -42,7 +45,7 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
     const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','User-Agent':'SealChat-Workshop'};
     if(body) headers['Content-Type']=upload?'application/octet-stream':'application/json';
     const res=await send('https://'+(upload?'uploads':'api')+'.github.com/repos/'+repo+path,{
-      method:upload?'POST':method,redirect:'manual',headers,signal:AbortSignal.timeout(12000),
+      method:upload?'POST':method,redirect:'manual',headers,signal:AbortSignal.timeout(upload&&work.group==='theater'?240000:12000),
       body:upload?body:body?JSON.stringify(body):undefined
     });
     if(missing&&res.status===404)return null;
@@ -73,7 +76,7 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
     }
   }
   const expected=existing?.name===previous?previous:title;
-  if(existing&&!existing.draft){validate(existing,true,expected);await check();return url;}
+  if(existing&&!existing.draft){validate(existing,true,expected);await check();onPublished?.(existing);return url;}
   if(!existing)await check();
   const draft=existing||await request('POST','/releases',{tag_name:tag,target_commitish:'main',name:title,draft:true,
     body:notes});
@@ -88,14 +91,17 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
   validate(result,false,expected);
   if(result.body!==draft.body||result.name!==draft.name) fail('仓库草稿内容已变化。');
   await check();
-  validate(await request('PATCH',path,{name:title,draft:false,make_latest:'false'}),true);
+  if(beforePublish&&!await beforePublish())fail('发布前复核未通过。');
+  const published=await request('PATCH',path,{name:title,draft:false,make_latest:'false'});
+  validate(published,true);
+  onPublished?.(published);
   return url;
 }
 
 // 工坊只发这一版的公开字段。附件取自固定站点，文件名仅由摘要和类型生成。
 const site='https://sealchat-themes.mokoina.workers.dev';
 const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
-const suffixes={themes:['json'],cards:['html','htm'],extras:['txt']};
+
 export function manifest(w){
   const {id,name,author,group}=w;
   const row={id,name,author,group,series:w.series||id,edition:w.edition||1,version:w.version||'',info:w.info||'',
@@ -103,12 +109,12 @@ export function manifest(w){
   validate(row);
   return row;
 }
-function validate(r){
+function validate(r,stage=false){
   const limits={name:64,author:36,version:40,info:80};
   if(!r||typeof r!=='object'||Object.keys(r).length!==11||
     !uuid.test(r.id)||!uuid.test(r.series)||!Number.isSafeInteger(r.edition)||r.edition<1||
-    !Object.hasOwn(suffixes,r.group)||!suffixes[r.group].includes(r.ext)||
-    !/^[a-f0-9]{64}$/.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<=0||r.size>2*1024*1024||
+    (r.group==='theater')!==stage||!supports(r.group,r.ext)||
+    !/^[a-f0-9]{64}$/.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<=0||r.size>(stage?200:2)*1024*1024||
     Object.entries(limits).some(([k,n])=>typeof r[k]!=='string'||r[k].length>n||/[\0-\x1f\u202a-\u202e\u2066-\u2069]/.test(r[k]))||
     !r.name.trim()||!r.author.trim())fail('分发资料格式无效。');
 }
@@ -129,7 +135,9 @@ export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
      !['schedule','workflow_dispatch'].includes(env.GITHUB_EVENT_NAME))fail('任务环境不符。');
   let ticket;
   try{ticket=await identity(env,send);}catch{fail('oidc-request');}
+  let since=Date.now();
   const call=async payload=>{
+    if(Date.now()-since>150000){ticket=await identity(env,send);since=Date.now();}
     const r=await send(site+'/distribution',{method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+ticket},body:JSON.stringify(payload)});
     if(!r.ok){
@@ -148,27 +156,82 @@ export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
       }
       fail('workshop-http-'+r.status);
     }
+    if(payload.action==='stage-part'){
+      if(r.headers.get('content-type')!=='application/octet-stream')fail('分片尚未就绪');
+      return Buffer.from(await r.arrayBuffer());
+    }
     return r.json();
   };
   const jobs=(await call({action:'list'})).jobs;
   if(!Array.isArray(jobs)||jobs.length>4)fail('清单格式异常。');
   if(verifyOnly)return {pending:jobs.length,failed:0,published:0};
   let published=0,failed=0;
-  for(const {work:r,request} of jobs){
-    validate(r);
+  for(const {work:r,request,stage} of jobs){
+    validate(r,!!stage);
+    if(stage&&(!['effects','theater'].includes(stage.kind)||r.edition!==1||r.series!==r.id))fail('包类型或版次错误');
     if(!uuid.test(request))fail('缺少审核编号。');
-    const update=action=>call({action,id:r.id,request,sha256:r.sha256});
+    const update=(action,receipt)=>call({action,id:r.id,request,sha256:r.sha256,...receipt?{receipt}:{}});
     const stillLive=async()=> (await update('check')).ok===true;
     try {
       if(!await stillLive())continue;
-      const res=await send(site+'/guest/community/file/'+r.id,{redirect:'error',signal:AbortSignal.timeout(18000)});
-      if(res.status!==200||res.headers.get('content-type')!=='application/octet-stream')fail('原件无法下载。');
-      const bytes=Buffer.from(await res.arrayBuffer());
+      let bytes;
+      const step=(action,data={})=>call({action,id:r.id,request,sha256:r.sha256,...data});
+      if(stage){
+        // 只有经审核的固定版本允许领取。分片不写入磁盘、日志、缓存或工作产物。
+        const unit=8*1048576;
+        bytes=Buffer.alloc(r.size);
+        for(let n=0;n*unit<r.size;n++){
+          const part=await step('stage-part',{n});
+          if(part.length!==Math.min(unit,r.size-n*unit))fail('分片不完整');
+          part.copy(bytes,n*unit);
+        }
+        const {inspectTheater,PackageProblem}=await import('./theater-check.mjs');
+        if(digest(bytes)!==r.sha256){await step('stage-reject',{cause:'digest'});failed++;continue;}
+        try{
+          const report=await inspectTheater(r.size,n=>bytes.subarray(n*unit,(n+1)*unit),stage.kind);
+          if(report.warnings.length&&!stage.reviewed){
+            await step('stage-review',{warning:report.warnings.map(x=>x.includes('来源')?'source':'embed')});
+            continue;
+          }
+        }catch(err){
+          if(!(err instanceof PackageProblem))throw err;
+          await step('stage-reject',{cause:'format'});failed++;continue;
+        }
+        if(!await stillLive())continue;
+      }else{
+        const res=await send(site+'/guest/community/file/'+r.id,{redirect:'error',signal:AbortSignal.timeout(18000)});
+        if(res.status!==200||res.headers.get('content-type')!=='application/octet-stream')fail('原件无法下载。');
+        bytes=Buffer.from(await res.arrayBuffer());
+      }
       const work={id:r.id,series:r.series,edition:r.edition,group:r.group,name:r.name,author:r.author,
         version:r.version,info:r.info,community:true,allowMirror:true,state:'live',
         file:{filename:'work.'+r.ext,sha256:r.sha256,size:r.size}};
-      await distribute(work,bytes,{enabled:'release-enabled',token:env.GH_TOKEN,confirm:r.sha256,send,stillLive});
-      if(!(await update('done')).ok)fail('站内状态已变化。');
+      let receipt;
+      const url=await distribute(work,bytes,{enabled:'release-enabled',token:env.GH_TOKEN,confirm:r.sha256,send,stillLive,
+        beforePublish:stage?async()=>!!(await step('stage-lock')).ok:undefined,
+        onPublished:release=>{
+          const [asset]=release.assets;
+          if(Number.isSafeInteger(asset.id)&&Number.isSafeInteger(asset.download_count))
+            receipt={release:release.id,asset:asset.id,count:asset.download_count};
+        }});
+      if(stage){
+        if(!receipt)fail('未能核实附件身份');
+        const check=await send(url,{signal:AbortSignal.timeout(180000),redirect:'follow'});
+        const target=new URL(check.url);
+        if(!check.ok||target.protocol!=='https:'||!['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(target.hostname))
+          fail('公开原件尚未就绪');
+        const verify=createHash('sha256');let size=0;
+        for await(const chunk of check.body){size+=chunk.byteLength;if(size>r.size)fail('原件大小不符');verify.update(chunk);}
+        if(size!==r.size||verify.digest('hex')!==r.sha256)fail('原件验证失败');
+        const fresh=await send('https://api.github.com/repos/'+repo+'/releases/assets/'+receipt.asset,
+          {redirect:'error',headers:{Authorization:'Bearer '+env.GH_TOKEN,Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(15000)});
+        if(!fresh.ok)fail('附件读数不可用');
+        const attached=await fresh.json();
+        if(attached.id!==receipt.asset||attached.browser_download_url!==url||attached.digest!=='sha256:'+r.sha256||
+          attached.size!==r.size||!Number.isSafeInteger(attached.download_count))fail('附件已变更');
+        receipt.count=Math.max(receipt.count+1,attached.download_count);
+      }
+      if(!(await update('done',receipt)).ok)fail('站内状态已变化。');
       published++;
     }catch{
       failed++;

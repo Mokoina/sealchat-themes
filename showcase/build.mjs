@@ -4,9 +4,9 @@ import {fileURLToPath} from 'node:url';
 
 const repo = 'Mokoina/sealchat-themes';
 const releases = 'https://github.com/' + repo + '/releases';
-const groups = {themes:'主题展览', cards:'人物卡模板', extras:'更多创作'};
+const groups = {themes:'主题展览', cards:'人物卡模板', theater:'小剧场', extras:'更多创作'};
 const identity = /^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/;
-const extensions = {themes:['json'], cards:['htm','html'], extras:['txt','json','html','htm']};
+const extensions = {themes:['json'], cards:['htm','html'], theater:['zip'], extras:['txt','json','html','htm','zip']};
 function requireValid(ok) {
   if (!ok) throw Error('发布记录与工坊格式不符，请核对版本说明和附件。');
 }
@@ -32,7 +32,7 @@ export function parseRelease(row) {
   const url = releases + '/download/' + tag + '/' + name;
   requireValid(extensions[m.group].includes(ext) && asset.name === name && asset.state === 'uploaded'
     && asset.browser_download_url === url && asset.digest === 'sha256:' + sha
-    && Number.isSafeInteger(asset.size) && asset.size > 0 && asset.size <= 16 * 1024 * 1024);
+    && Number.isSafeInteger(asset.size) && asset.size > 0 && asset.size <= (m.group==='theater'?200:16) * 1024 * 1024);
   return {tag, series:m.series, edition:m.edition, group:m.group, title:label(m.title,64,true),
     author:label(m.author,36,true), version:label(m.version,40), info:label(m.info,80),
     date:new Date(row.published_at).toISOString(), url, sha, size:asset.size, ext};

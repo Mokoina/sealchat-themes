@@ -105,3 +105,18 @@ test('只向主分支公开说明写入变化，冲突、读取失败和错误�
   file=original;failRead=false;
   await assert.rejects(refreshReadme(env,send),/409/);
 });
+
+test('按展区识别更多创作与单件小剧场包，兼容旧文本，拒绝错区与超限',()=>{
+ const item=(group,ext,size=4096)=>{
+   const row=release({group}),asset=row.assets[0];
+   for(const k of ['name','browser_download_url'])asset[k]=asset[k].replace(/\.json$/,'.'+ext);
+   asset.size=size;
+   return parseRelease(row);
+ };
+ for(const ext of ['json','txt','zip'])assert.equal(item('extras',ext).ext,ext);
+ assert.equal(item('theater','zip',200*1048576).group,'theater');
+ assert.throws(()=>item('theater','json'));
+ assert.throws(()=>item('theater','zip',200*1048576+1));
+ assert.throws(()=>item('themes','zip'));
+ assert.throws(()=>item('cards','zip'));
+});
