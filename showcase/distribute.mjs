@@ -21,12 +21,21 @@ export function releaseNotes(work){
   return 'SHA-256 '+work.file.sha256+'\n\n```json\n'+source+'\n```';
 }
 export function releaseTitle(work){
-  return work.firstEdition?[work.name,work.version].filter(Boolean).join(' · '):assetFor(work).tag;
+  // 标题供访客阅读。定位和校验仍使用原有标签、附件名与摘要。
+  const labels={themes:'主题',cards:'人物卡',extras:'其他创作',theater:'小剧场'};
+  const text=value=>typeof value==='string'?value.trim().replace(/\s+/gu,' ')
+    .replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/gu,'')
+    .replaceAll('@','＠').replaceAll('<','＜').replaceAll('>','＞'):'';
+  const name=text(work.name),version=text(work.version);
+  if(!Object.hasOwn(labels,work.group)||!name)fail('请核对发布标题。');
+  return '【'+labels[work.group]+'】'+[name,version].filter(Boolean).join(' · ');
 }
 export async function distribute(work,data,{enabled,token,confirm,stillLive,send=fetch}={}){
   if(enabled!=='release-enabled'||!token||!work.allowMirror||work.state!=='live'||work.report||
     confirm!==work.file.sha256||data.byteLength!==work.file.size||digest(data)!==confirm)fail('请核对文件、授权、审核状态及分发配置。');
   const {tag,name,url}=assetFor(work),notes=releaseNotes(work),title=releaseTitle(work);
+  // 已发布的旧版允许按原规则核对。旧草稿在发布时一并换上新标题。
+  const previous=work.firstEdition?[work.name,work.version].filter(Boolean).join(' · '):tag;
   const check=async()=>{if(!await stillLive())fail('作品已变动，同步已停止。请核对仓库草稿。');};
   const request=async(method,path,body,missing=false)=>{
     const upload=method==='BINARY';
@@ -40,9 +49,9 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
     if(!res.ok)fail('仓库未确认同步结果，请检查对应版本和草稿。');
     return res.json();
   };
-  function validate(release,published){
+  function validate(release,published,expectedTitle=title){
     if(release?.tag_name!==tag||!Number.isSafeInteger(release.id)||release.draft!==!published||
-      release.prerelease||release.body?.replaceAll('\r\n','\n')!==notes||release.name!==title||release.assets?.length!==1)fail('仓库版本不符，已停止。');
+      release.prerelease||release.body?.replaceAll('\r\n','\n')!==notes||release.name!==expectedTitle||release.assets?.length!==1)fail('仓库版本不符，已停止。');
     const [asset]=release.assets;
     // GitHub 在标签创建前用临时路径。仅草稿接受同仓库、同文件名的特定形式。
     const route=asset.browser_download_url;
@@ -63,22 +72,23 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
       if(page>=10)fail('请先在仓库核对历史草稿。');
     }
   }
-  if(existing&&!existing.draft){validate(existing,true);await check();return url;}
+  const expected=existing?.name===previous?previous:title;
+  if(existing&&!existing.draft){validate(existing,true,expected);await check();return url;}
   if(!existing)await check();
   const draft=existing||await request('POST','/releases',{tag_name:tag,target_commitish:'main',name:title,draft:true,
     body:notes});
   if(draft.tag_name!==tag||!Number.isSafeInteger(draft.id)||draft.draft!==true||draft.prerelease||draft.body?.replaceAll('\r\n','\n')!==notes||
-    draft.name!==title||!Array.isArray(draft.assets))fail('请先核对仓库草稿。');
+    draft.name!==expected||!Array.isArray(draft.assets))fail('请先核对仓库草稿。');
   const path='/releases/'+draft.id;
   if(!draft.assets.length){
     await check();
     await request('BINARY',path+'/assets?name='+name,data);
   }
   const result=await request('GET',path);
-  validate(result,false);
-  if(result.body!==draft.body||result.name!==title) fail('仓库草稿内容已变化。');
+  validate(result,false,expected);
+  if(result.body!==draft.body||result.name!==draft.name) fail('仓库草稿内容已变化。');
   await check();
-  validate(await request('PATCH',path,{draft:false,make_latest:'false'}),true);
+  validate(await request('PATCH',path,{name:title,draft:false,make_latest:'false'}),true);
   return url;
 }
 
