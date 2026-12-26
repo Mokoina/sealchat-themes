@@ -64,6 +64,63 @@ export async function collect(send = fetch, token = '') {
     .sort(([a],[b]) => b.date.localeCompare(a.date) || a.tag.localeCompare(b.tag));
 }
 
+const begin = '<!-- workshop-catalog:start -->', end = '<!-- workshop-catalog:end -->';
+// 作品文字不能创建表格列、链接、提及或新行。链接只来自已核验的固定仓库和发布标签。
+function cell(s) {
+  return s.replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,' ').trim()
+    .replace(/[&<>|\\[\]()*_`~!@#:/]/g, c=>'&#'+c.charCodeAt(0)+';');
+}
+export function catalogReadme(source, families) {
+  const parts=source.split(begin);
+  const remainder=parts[1]?.split(end);
+  requireValid(parts.length===2 && !parts[0].includes(end) && remainder.length===2);
+  const lines=[], sections=[];
+  const link=(r,label)=>{
+    requireValid(r.tag.startsWith('work-') && identity.test(r.tag.slice(5)));
+    return '['+cell(label)+']('+releases+'/tag/'+r.tag+')';
+  };
+  const order=new Intl.Collator('zh-Hans-CN',{numeric:true});
+  for (const [key,title] of Object.entries(groups)) {
+    const rows=families.filter(([r])=>r.group===key)
+      .sort(([a],[b])=>order.compare(a.title,b.title)||a.tag.localeCompare(b.tag));
+    if (!rows.length) continue;
+    sections.push('['+title+'](#'+title+')（'+rows.length+'）');
+    lines.push('### '+title,'','| 作品 | 当前版本 | 公开署名 | 历史版本 |','| --- | --- | --- | --- |');
+    for (const [r,...older] of rows) {
+      const past=older.map(o=>link(o,o.version||'第 '+o.edition+' 版')).join(' · ');
+      lines.push('| '+[link(r,r.title),cell(r.version)||'—',cell(r.author),past||'—'].join(' | ')+' |');
+    }
+    lines.push('');
+  }
+  requireValid(families.every(([r])=>Object.hasOwn(groups,r.group)));
+  const nav=sections.join('　·　')||'暂无已公开的作品。';
+  return parts[0]+begin+'\n'+[nav,'',...lines].join('\n')+'\n'+end+remainder[1];
+}
+
+// 只更新 main 的公开说明。读取后有并发修改时由 GitHub 拒绝写入，下次从头核对。
+export async function refreshReadme(env,send=fetch) {
+  requireValid(env.GITHUB_REPOSITORY===repo && env.GITHUB_REF==='refs/heads/main' && env.GH_TOKEN &&
+    ['workflow_dispatch','schedule'].includes(env.GITHUB_EVENT_NAME));
+  const url='https://api.github.com/repos/'+repo+'/contents/.github/README.md';
+  const request=async (suffix,body)=>{
+    const res=await send(url+suffix,{method:body?'PUT':'GET',redirect:'error',signal:AbortSignal.timeout(20000),
+      headers:{Authorization:'Bearer '+env.GH_TOKEN,Accept:'application/vnd.github+json',
+        'Content-Type':'application/json','User-Agent':'SealChat-Showcase'},
+      ...(body?{body:JSON.stringify(body)}:{})});
+    if (res.status!==200) throw Error('公开目录读写失败 HTTP '+res.status);
+    return res.json();
+  };
+  const file=await request('?ref=main');
+  requireValid(file.type==='file' && file.encoding==='base64' && file.path==='.github/README.md' &&
+    /^[a-f0-9]{40}$/.test(file.sha));
+  const before=Buffer.from(file.content,'base64').toString('utf8');
+  const after=catalogReadme(before,await collect(send,env.GH_TOKEN));
+  if (before===after) return false;
+  await request('',{message:'按工坊公开发布记录更新作品目录',branch:'main',sha:file.sha,
+    content:Buffer.from(after).toString('base64')});
+  return true;
+}
+
 const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replaceAll('"','&quot;').replaceAll("'",'&#39;');
 function edition(r) {
@@ -121,7 +178,11 @@ export async function build(rows, out) {
   }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const rows = await collect(fetch,process.env.GH_TOKEN);
-  await build(rows,resolve('_site'));
-  console.log('已生成展厅，作品数量',rows.length);
+  if(process.argv[2]==='--readme'){
+    console.log(await refreshReadme(process.env)?'已更新公开目录':'公开目录已是最新');
+  }else{
+    const rows = await collect(fetch,process.env.GH_TOKEN);
+    await build(rows,resolve('_site'));
+    console.log('已生成展厅，作品数量',rows.length);
+  }
 }

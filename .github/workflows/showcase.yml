@@ -25,6 +25,10 @@ jobs:
     permissions:
       actions: write
     steps:
+      - name: 从主分支刷新作品目录
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run distribute.yml --repo Mokoina/sealchat-themes --ref main -f directory=true
       - name: 从主分支重新生成展厅
         env:
           GH_TOKEN: ${{ github.token }}

@@ -4,6 +4,10 @@ on:
     - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
     inputs:
+      directory:
+        type: boolean
+        description: 只更新公开作品目录，不处理投稿
+        default: false
       publish:
         type: boolean
         description: 处理已经通过审核且确认同步的版本。留空只检查连接
@@ -30,17 +34,16 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: 检查授权并分发
+        if: inputs.directory != true
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: |
           node --input-type=module <<'JS'
           import {run} from './showcase/distribute.mjs';
-          import {collect} from './showcase/build.mjs';
           try {
             const summary=await run(process.env,fetch,{verifyOnly:process.env.PUBLISH!=='true'});
             console.log('分发统计',summary);
-            if(summary.published)await collect(fetch,process.env.GH_TOKEN);
             if(summary.failed)process.exitCode=1;
           }catch(error){
             const code=/^(?:oidc-[a-z_-]+|workshop-http-[0-9]{3})$/.test(error.message)?error.message:'connection';
@@ -48,3 +51,9 @@ jobs:
             process.exitCode=1;
           }
           JS
+      # 任务令牌产生的发布不一定再触发 release。每次分发后核对，未变化不提交。
+      - name: 按公开版本更新仓库首页
+        if: "!cancelled() && (github.event_name == 'schedule' || inputs.directory || inputs.publish)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node showcase/build.mjs --readme

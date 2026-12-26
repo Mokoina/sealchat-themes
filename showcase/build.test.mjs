@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto';
 import {mkdtemp, readdir, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {parseRelease, collect, render, build} from './build.mjs';
+import {parseRelease, collect, render, build, catalogReadme, refreshReadme} from './build.mjs';
 
 const series = randomUUID();
 function release(overrides={}) {
@@ -57,4 +57,51 @@ test('对文字做转义，忽略额外字段',()=>{
   assert.doesNotMatch(html,/<i>|忽略此字段/);
   assert.match(html,/&quot;&gt;&lt;i&gt;/);
   assert.match(html,/kagangtuya-star\/sealchat"/);
+});
+const original='开头\n<!-- workshop-catalog:start -->\n旧目录\n<!-- workshop-catalog:end -->\n结尾';
+test('目录按版次选择作品链接，旧版和变体保留，重复生成不改变文件',async()=>{
+  const first=release({version:'v1'}), second=release({edition:2,version:'v2'}), other=release({series:randomUUID()});
+  const rows=await collect(async()=>Response.json([first,other,second,{...first,draft:true}]));
+  const md=catalogReadme(original,rows);
+  assert.ok(md.includes('[示例](https://github.com/Mokoina/sealchat-themes/releases/tag/'+second.tag_name+') | v2'));
+  assert.ok(md.includes('[v1](https://github.com/Mokoina/sealchat-themes/releases/tag/'+first.tag_name+')'));
+  assert.match(md,/主题展览\]\(#主题展览\)（2）/);
+  assert.equal(md.match(/releases\/tag/g).length,3);
+  assert.equal(md,catalogReadme(md,rows.reverse()));
+  assert.doesNotMatch(md,/旧目录|SHA-256/);
+  for (const bad of ['',original+original,original.split('<!-- workshop-catalog:end -->')[0]]) {
+    assert.throws(()=>catalogReadme(bad,rows));
+  }
+});
+test('不让作者字段在目录插入新列、链接、标签或提及',()=>{
+  const item=parseRelease(release({author:'<br>|@user\n#1',title:'x](https://example.org) [图',version:'|<!--',unknown:'私有'}));
+  const md=catalogReadme(original,[[item]]);
+  assert.equal(md.split('\n').find(x=>x.includes('releases/tag')).split('|').length,6);
+  assert.doesNotMatch(md,/https:\/\/example|<br>|@user|#1\n|私有/);
+  assert.ok(md.startsWith('开头\n')&&md.endsWith('\n结尾'));
+});
+test('只向主分支公开说明写入变化，冲突、读取失败和错误分支不覆盖目录',async()=>{
+  const env={GITHUB_REF:'refs/heads/main',GITHUB_REPOSITORY:'Mokoina/sealchat-themes',GH_TOKEN:'test',GITHUB_EVENT_NAME:'schedule'};
+  const row=release(), sha='1'.repeat(40);
+  let file=original,updates=0,failRead=false;
+  const send=async(url,o)=>{
+    assert.equal(o.redirect,'error');
+    if(url.includes('/releases?'))return failRead?new Response(null,{status:503}):Response.json([row]);
+    assert.ok(url.startsWith('https://api.github.com/repos/Mokoina/sealchat-themes/contents/.github/README.md'));
+    if(o.method==='GET')return Response.json({path:'.github/README.md',type:'file',encoding:'base64',content:Buffer.from(file).toString('base64'),sha});
+    const body=JSON.parse(o.body);
+    assert.equal(body.branch,'main');
+    assert.equal(body.sha,sha);
+    if(++updates>1)return new Response(null,{status:409});
+    file=Buffer.from(body.content,'base64').toString();
+    return Response.json({});
+  };
+  assert.equal(await refreshReadme(env,send),true);
+  assert.equal(await refreshReadme(env,send),false);
+  await assert.rejects(refreshReadme({...env,GITHUB_REF:'refs/heads/other'},send));
+  failRead=true;
+  await assert.rejects(refreshReadme(env,send),/503/);
+  assert.equal(updates,1);
+  file=original;failRead=false;
+  await assert.rejects(refreshReadme(env,send),/409/);
 });
