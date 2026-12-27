@@ -4,7 +4,7 @@ const fail=message=>{throw Error(message);};
 const repo='Mokoina/sealchat-themes';
 const digest=data=>createHash('sha256').update(new Uint8Array(data)).digest('hex');
 // JSON 与 ZIP 都可能用于多个展区。按审核记录校验，旧 TXT 只保留既有分发兼容。
-const suffixes={themes:['json'],cards:['html','htm'],extras:['txt','json','zip'],theater:['zip']};
+const suffixes={themes:['json','zip'],cards:['html','htm'],extras:['txt','json','zip'],theater:['zip']};
 const supports=(group,ext)=>Object.hasOwn(suffixes,group)&&suffixes[group].includes(ext);
 export function assetFor(work){
   const extension=work.file?.filename.split('.').pop().toLowerCase();
