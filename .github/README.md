@@ -9,7 +9,7 @@
 点击**作品名**进入当前版，点击**历史版本**列里的版本号查看旧版。展开发布页的 **Assets**，下载以 `sealchat-` 开头的作品附件。两个 `Source code` 压缩包是仓库源码。
 
 <!-- workshop-catalog:start -->
-[主题展览](#主题展览)（34）　·　[人物卡模板](#人物卡模板)（2）
+[主题展览](#主题展览)（35）　·　[人物卡模板](#人物卡模板)（3）
 
 ### 主题展览
 
@@ -38,6 +38,7 @@
 | [三角机构 · Triangle Agency](https://github.com/Mokoina/sealchat-themes/releases/tag/work-f7c8e4bc-63f0-4439-aa44-a27aed57b2d3) | — | 分享者 · 星尘 | — |
 | [万象唱片馆](https://github.com/Mokoina/sealchat-themes/releases/tag/work-33a837a7-7ac5-4e31-9d98-f3fcdbf8804b) | v1.0.0 · b1d72b8 适配 | 纸上剧场工坊 | [v1.0.0](https://github.com/Mokoina/sealchat-themes/releases/tag/work-72e46604-6710-40d3-a6cd-6a9b2006a915) |
 | [帷幕之下](https://github.com/Mokoina/sealchat-themes/releases/tag/work-b9ad6392-d1c0-4987-b00e-5506791265a8) | v1.1 · b1d72b8 适配 | 纸上剧场工坊 | [v1.0.0 · 大厅与场外修订](https://github.com/Mokoina/sealchat-themes/releases/tag/work-4588ee8e-779b-41f0-ae72-989a419bf07f) · [v1.0.0](https://github.com/Mokoina/sealchat-themes/releases/tag/work-85c65466-7366-468b-ba23-c2ed0770b1f5) |
+| [雾都来函](https://github.com/Mokoina/sealchat-themes/releases/tag/work-72012d42-b1c0-47c5-b3d8-70be2000dee5) | v1.0.0 | 纸上剧场工坊 | — |
 | [献给心爱的您的不可思议之国 · SEN0](https://github.com/Mokoina/sealchat-themes/releases/tag/work-0594be76-7562-4146-a824-96a7a97a4a9e) | v2.5.0 | 分享者 · 墨言 | [v2.3.1](https://github.com/Mokoina/sealchat-themes/releases/tag/work-1bf964f4-fc80-429b-aae7-3759aae8e2ff) |
 | [献给心爱的您的不可思议之国 · SEN100](https://github.com/Mokoina/sealchat-themes/releases/tag/work-6a4900eb-5dca-49d4-ab3c-e75b52bc206a) | v2.5.0 | 分享者 · 墨言 | [v2.3.1](https://github.com/Mokoina/sealchat-themes/releases/tag/work-2b0e5d56-ec59-476e-a6ee-56c481786f22) |
 | [星界 Anemone · 经典](https://github.com/Mokoina/sealchat-themes/releases/tag/work-7b01fbe0-c263-432a-a91d-ddf7318978aa) | v1.3.1 | 分享者 · 墨言 | — |
@@ -56,6 +57,7 @@
 | --- | --- | --- | --- |
 | [万象唱片馆 · COC7 人物卡](https://github.com/Mokoina/sealchat-themes/releases/tag/work-dd3ab787-a2f4-49a2-93c0-23b37a7c6cac) | — | 纸上剧场工坊 | — |
 | [帷幕之下 · COC7 人物卡](https://github.com/Mokoina/sealchat-themes/releases/tag/work-251cd668-690d-48c8-aefd-0444ec93ff94) | v1.1 | 纸上剧场工坊 | — |
+| [雾都来函 · CoC7 人物卡](https://github.com/Mokoina/sealchat-themes/releases/tag/work-e750052c-c965-4cb2-9194-235f83f2c298) | v1.0.0 | 纸上剧场工坊 | — |
 
 <!-- workshop-catalog:end -->
 
