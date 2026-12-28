@@ -6,6 +6,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {parseRelease, collect, render, build, catalogReadme, refreshReadme} from './build.mjs';
 
+import {manifest,releaseNotes} from './distribute.mjs';
+
 const series = randomUUID();
 function release(overrides={}) {
   const tag = 'work-'+randomUUID(), sha = 'a'.repeat(64);
@@ -17,6 +19,21 @@ function release(overrides={}) {
     assets:[{state:'uploaded',size:200,digest:'sha256:'+sha,name,
       browser_download_url:'https://github.com/Mokoina/sealchat-themes/releases/download/'+tag+'/'+name}]};
 }
+test('发行说明只接收两项布尔值，兼容旧说明与新目录',()=>{
+  const row=release(),source={id:row.tag_name.slice(5),series,author:'匿名',name:'示例',group:'themes',
+    file:{filename:'test.json',sha256:'a'.repeat(64),size:200}};
+  assert.equal(releaseNotes(source),row.body);
+  for(const aiCode of [true,false])for(const aiAssets of [true,false]){
+    const work={...source,aiCode,aiAssets,scope:'封面范围',exhibit:{ai:{scope:'封面范围'}}};
+    const body=releaseNotes(work);
+    assert.ok(body.startsWith('AI 辅助编程　'+(aiCode?'是':'否')+'　·　含 AI 生成素材　'+(aiAssets?'是':'否')));
+    assert.deepEqual(parseRelease({...row,body}),parseRelease(row));
+    assert.doesNotMatch(body+JSON.stringify(manifest(work)),/封面范围|scope|exhibit/);
+  }
+  assert.throws(()=>manifest({...source,aiAssets:'yes',aiCode:false}));
+  assert.throws(()=>releaseNotes({...source,aiAssets:false}));
+  assert.throws(()=>parseRelease({...row,body:'AI 辅助编程　未知\n\n'+row.body}));
+});
 test('排除草稿、预发布和无关标签，空展厅可独立使用',async()=>{
   const list = await collect(async()=>Response.json([{draft:true},{draft:false,prerelease:true},{...release(),tag_name:'other'}]));
   assert.deepEqual(list,[]);

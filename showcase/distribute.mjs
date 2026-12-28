@@ -14,6 +14,13 @@ export function assetFor(work){
   const name='sealchat-'+work.file.sha256.slice(0,16)+'.'+extension;
   return {tag,name,url:`https://github.com/${repo}/releases/download/${tag}/${name}`};
 }
+// 新版仅公开两个明确的选择，不接收自由文本。旧版没有声明时保持原说明逐字不变。
+function aiFields(work){
+  const {aiCode,aiAssets}=work;
+  if(aiCode===undefined&&aiAssets===undefined)return {};
+  if(typeof aiCode!=='boolean'||typeof aiAssets!=='boolean')fail('请核对 AI 使用声明。');
+  return {aiCode,aiAssets};
+}
 export function releaseNotes(work){
   const metadata={schema:'sealchat-v1',series:work.series||work.id,edition:work.edition||1,
     group:work.group,title:work.name,author:work.author,version:work.version||'',info:work.info||''};
@@ -21,7 +28,9 @@ export function releaseNotes(work){
   if(!supports(work.group,ext)||
     !metadata.title||!metadata.author)fail('请核对分发信息。');
   const source=JSON.stringify(metadata).replace(/[`@<>]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-  return 'SHA-256 '+work.file.sha256+'\n\n```json\n'+source+'\n```';
+  const {aiCode,aiAssets}=aiFields(work);
+  const head=aiCode===undefined?'':'AI 辅助编程　'+(aiCode?'是':'否')+'　·　含 AI 生成素材　'+(aiAssets?'是':'否')+'\n\n';
+  return head+'SHA-256 '+work.file.sha256+'\n\n```json\n'+source+'\n```';
 }
 export function releaseTitle(work){
   // 标题供访客阅读。定位和校验仍使用原有标签、附件名与摘要。
@@ -104,14 +113,14 @@ const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 
 export function manifest(w){
   const {id,name,author,group}=w;
-  const row={id,name,author,group,series:w.series||id,edition:w.edition||1,version:w.version||'',info:w.info||'',
+  const row={id,name,author,group,...aiFields(w),series:w.series||id,edition:w.edition||1,version:w.version||'',info:w.info||'',
     sha256:w.file.sha256,size:w.file.size,ext:w.file.filename.split('.').pop().toLowerCase()};
   validate(row);
   return row;
 }
 function validate(r,stage=false){
   const limits={name:64,author:36,version:40,info:80};
-  if(!r||typeof r!=='object'||Object.keys(r).length!==11||
+  if(!r||typeof r!=='object'||Object.keys(r).length!==11+Object.keys(aiFields(r)).length||
     !uuid.test(r.id)||!uuid.test(r.series)||!Number.isSafeInteger(r.edition)||r.edition<1||
     (r.group==='theater')!==stage||!supports(r.group,r.ext)||
     !/^[a-f0-9]{64}$/.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<=0||r.size>(stage?200:2)*1024*1024||
@@ -204,7 +213,7 @@ export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
         bytes=Buffer.from(await res.arrayBuffer());
       }
       const work={id:r.id,series:r.series,edition:r.edition,group:r.group,name:r.name,author:r.author,
-        version:r.version,info:r.info,community:true,allowMirror:true,state:'live',
+        version:r.version,info:r.info,...aiFields(r),community:true,allowMirror:true,state:'live',
         file:{filename:'work.'+r.ext,sha256:r.sha256,size:r.size}};
       let receipt;
       const url=await distribute(work,bytes,{enabled:'release-enabled',token:env.GH_TOKEN,confirm:r.sha256,send,stillLive,

@@ -20,7 +20,7 @@ export function parseRelease(row) {
   if (row.draft !== false || row.prerelease !== false || !row.tag_name?.startsWith('work-')) return null;
   const tag = row.tag_name;
   requireValid(identity.test(tag.slice(5)) && Number.isFinite(Date.parse(row.published_at)));
-  const match = /^SHA-256 ([a-f0-9]{64})\n\n```json\n([^\n]+)\n```$/.exec(row.body?.replaceAll('\r\n','\n'));
+  const match = /^(?:AI 辅助编程　[是否]　·　含 AI 生成素材　[是否]\n\n)?SHA-256 ([a-f0-9]{64})\n\n```json\n([^\n]+)\n```$/.exec(row.body?.replaceAll('\r\n','\n'));
   requireValid(match && match[2].length < 8192 && row.assets?.length === 1);
   const [,sha,source] = match;
   const m = JSON.parse(source);
