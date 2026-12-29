@@ -135,7 +135,18 @@ test('按展区区分整套主题、更多创作与单件小剧场包，兼容�
  assert.throws(()=>item('theater','json'));
  assert.throws(()=>item('theater','zip',200*1048576+1));
  assert.equal(item('themes','zip',2*1048576).group,'themes');
- assert.throws(()=>item('themes','zip',2*1048576+1));
+ assert.equal(item('themes','zip',2*1048576+1).group,'themes');
+ assert.equal(item('themes','zip',5*1048576).group,'themes');
+ assert.throws(()=>item('themes','zip',5*1048576+1));
  assert.throws(()=>item('themes','html'));
  assert.throws(()=>item('cards','zip'));
+});
+
+test('常规原件允许恰好 5 MiB，超出一个字节即拒绝分发',()=>{
+ for(const [group,ext] of [['themes','json'],['themes','zip'],['cards','html'],['extras','json'],['extras','zip'],['extras','txt']]){
+   const input=size=>manifest({id:randomUUID(),name:'测试',author:'匿名',group,
+     file:{filename:'test.'+ext,sha256:'b'.repeat(64),size}});
+   for(const size of [2*1048576,2*1048576+1,5*1048576])assert.equal(input(size).size,size);
+   assert.throws(()=>input(5*1048576+1),/分发资料格式无效/);
+ }
 });

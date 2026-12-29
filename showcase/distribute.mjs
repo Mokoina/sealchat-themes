@@ -123,7 +123,7 @@ function validate(r,stage=false){
   if(!r||typeof r!=='object'||Object.keys(r).length!==11+Object.keys(aiFields(r)).length||
     !uuid.test(r.id)||!uuid.test(r.series)||!Number.isSafeInteger(r.edition)||r.edition<1||
     (r.group==='theater')!==stage||!supports(r.group,r.ext)||
-    !/^[a-f0-9]{64}$/.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<=0||r.size>(stage?200:2)*1024*1024||
+    !/^[a-f0-9]{64}$/.test(r.sha256)||!Number.isSafeInteger(r.size)||r.size<=0||r.size>(stage?200:5)*1024*1024||
     Object.entries(limits).some(([k,n])=>typeof r[k]!=='string'||r[k].length>n||/[\0-\x1f\u202a-\u202e\u2066-\u2069]/.test(r[k]))||
     !r.name.trim()||!r.author.trim())fail('分发资料格式无效。');
 }

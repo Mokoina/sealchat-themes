@@ -32,7 +32,7 @@ export function parseRelease(row) {
   const url = releases + '/download/' + tag + '/' + name;
   requireValid(extensions[m.group].includes(ext) && asset.name === name && asset.state === 'uploaded'
     && asset.browser_download_url === url && asset.digest === 'sha256:' + sha
-    && Number.isSafeInteger(asset.size) && asset.size > 0 && asset.size <= (m.group==='theater'?200:m.group==='themes'&&ext==='zip'?2:16) * 1024 * 1024);
+    && Number.isSafeInteger(asset.size) && asset.size > 0 && asset.size <= (m.group==='theater'?200:m.group==='themes'&&ext==='zip'?5:16) * 1024 * 1024);
   return {tag, series:m.series, edition:m.edition, group:m.group, title:label(m.title,64,true),
     author:label(m.author,36,true), version:label(m.version,40), info:label(m.info,80),
     date:new Date(row.published_at).toISOString(), url, sha, size:asset.size, ext};
