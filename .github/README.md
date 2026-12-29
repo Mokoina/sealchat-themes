@@ -9,7 +9,7 @@
 点击**作品名**进入当前版，点击**历史版本**列里的版本号查看旧版。展开发布页的 **Assets**，下载以 `sealchat-` 开头的作品附件。两个 `Source code` 压缩包是仓库源码。
 
 <!-- workshop-catalog:start -->
-[主题展览](#主题展览)（36）　·　[人物卡模板](#人物卡模板)（3）
+[主题展览](#主题展览)（37）　·　[人物卡模板](#人物卡模板)（3）
 
 ### 主题展览
 
@@ -33,6 +33,7 @@
 | [千禧幻彩](https://github.com/Mokoina/sealchat-themes/releases/tag/work-8650529d-8454-45bd-a7c8-253532900899) | v1.0 | 分享者 · 0.018 | — |
 | [千线织谱 · 玛甘比魔法学院](https://github.com/Mokoina/sealchat-themes/releases/tag/work-c7773590-3ef9-48ef-ac63-fd64abbb056f) | — | 分享者 · 星尘 | — |
 | [青简传音](https://github.com/Mokoina/sealchat-themes/releases/tag/work-8a7010a8-81cf-4244-a33a-db5ea888c4ba) | v1.0 | 分享者 · 0.018 | — |
+| [群星之间](https://github.com/Mokoina/sealchat-themes/releases/tag/work-af06075e-281d-483c-adef-b08a551dad46) | v1.0.0 · 分屏修订 | 纸上剧场工坊 | — |
 | [忍神 · 漫画分镜](https://github.com/Mokoina/sealchat-themes/releases/tag/work-d81994eb-2002-4534-a71d-8dfb407e8b3b) | — | 分享者 · 已经是条咸鱼le | — |
 | [赛博朋克霓虹参考包](https://github.com/Mokoina/sealchat-themes/releases/tag/work-f4aa1417-66e4-4889-a20a-80c5b6be053d) | — | 分享者 · 星尘 | — |
 | [三角机构 · Triangle Agency](https://github.com/Mokoina/sealchat-themes/releases/tag/work-f7c8e4bc-63f0-4439-aa44-a27aed57b2d3) | — | 分享者 · 星尘 | — |
