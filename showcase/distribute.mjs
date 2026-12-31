@@ -108,7 +108,7 @@ export async function distribute(work,data,{enabled,token,confirm,stillLive,send
 }
 
 // 工坊只发这一版的公开字段。附件取自固定站点，文件名仅由摘要和类型生成。
-const site='https://sealchat-themes.mokoina.workers.dev';
+const site='https://hello-sealchat.mokoina.asia';
 const uuid=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 
 export function manifest(w){
@@ -165,7 +165,7 @@ export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
       }
       fail('workshop-http-'+r.status);
     }
-    if(payload.action==='stage-part'){
+    if(payload.action==='stage-part'||payload.action==='original'){
       if(r.headers.get('content-type')!=='application/octet-stream')fail('分片尚未就绪');
       return Buffer.from(await r.arrayBuffer());
     }
@@ -208,9 +208,7 @@ export async function run(env=process.env,send=fetch,{verifyOnly=false}={}) {
         }
         if(!await stillLive())continue;
       }else{
-        const res=await send(site+'/guest/community/file/'+r.id,{redirect:'error',signal:AbortSignal.timeout(18000)});
-        if(res.status!==200||res.headers.get('content-type')!=='application/octet-stream')fail('原件无法下载。');
-        bytes=Buffer.from(await res.arrayBuffer());
+        bytes=await update('original');
       }
       const work={id:r.id,series:r.series,edition:r.edition,group:r.group,name:r.name,author:r.author,
         version:r.version,info:r.info,...aiFields(r),community:true,allowMirror:true,state:'live',
