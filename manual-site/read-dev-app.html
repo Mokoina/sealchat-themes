@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>怎么把小工具做成频道应用？ · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#dev-app">← 在豹聊手册中阅读</a><article id="dev-app" class="article"><header><p class="eyebrow">08 &nbsp; / &nbsp; 开发者中心</p><h1>怎么把小工具做成频道应用？</h1><p>只想把现成网页放进频道，照<a href="./#apps">频道应用</a>做就行。想让它读世界里的资料、保存改动，或者让两个工具互相传消息，就得用到下面的接口了。</p></header><section id="dev-app-1"><h2>先读一条测试数据</h2><p>看<a href="./#G10">嵌入开发指南</a>，告诉豹聊从哪里打开你的应用、它需要哪些权限。让页面认出自己运行在哪儿，再试着读一条数据。</p>
+<p>换个账号、重新打开窗口、撤掉权限，看看应用有没有跟着换人、停下读取。碰到拿错数据的情况，用<a href="./#G35">应用调试工具</a>看请求是从哪个窗口发的、拿到了什么权限、返回了什么。要把应用放进多个面板，看<a href="./#G26">工作台</a>。</p>
+<p>可以先在本地调试页用三个用户试同一份应用。让其中一个写一条便签，另一个刷新看能不能读到，第三个用来试没有权限的情况。确认只有该收到的人收到了，再带进练习频道。</p>
+<p>关掉调试服务再启动，普通模拟状态可能已经清空，上传的附件却还在项目的 .sealchat-dev 目录里。测试用虚构内容就好。图片还要在真正的站点试一次，本地调试保留原始文件，线上可能做压缩。</p></section><section id="dev-app-2"><h2>两份清单分别放在哪儿？</h2><p>压缩包里的 <code>manifest.json</code> 告诉豹聊怎么打开应用、应用能做什么。放在外面的 <code>sealchat-app.json</code> 告诉豹聊又出了哪一版、去哪儿下载。只发一个 ZIP 地址，别人能拿到这一版，后面有更新就不一定找得到了。</p>
+<figure data-shot="app-dev"><button type="button" class="shot" aria-label="放大查看频道应用面板，查看开发说明，从这里试装应用"><img width="422" height="135" src="img/app-dev.png?v=39409da68ff2c9f2" decoding="async" alt="频道应用面板，查看开发说明，从这里试装应用" loading="lazy"><svg viewBox="0 0 422 135" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="276" y="69" width="92" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="276" y="69" width="92" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(244.0 80.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="244.0" cy="80.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="244.0" y="84.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="50" y="33" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="50" y="33" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(18.0 44.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="18.0" cy="44.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="18.0" y="48.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>频道应用面板</small><span><i>1</i>查看开发说明</span><span><i>2</i>从这里试装应用</span></figcaption></figure>
+<p>照<a href="./#G33">应用发布与远程更新</a>把同一版的清单和压缩包配好。发之前对一下版本号和文件摘要，写清支持哪几版豹聊、这次又多要了哪些权限。</p></section><section id="dev-app-3"><h2>同一个应用开了两份，该找哪一份？</h2><p>先看<a href="./#G34">应用之间怎么互相调用</a>，两边都得声明支持这件事，也得有用户授权。用固定的应用标识找到它。同一个世界里开了好几份，就再选频道，或者直接指定其中一个实例，别随便挑第一个。</p>
+<p>试试不给权限时，用户能不能看懂原因。写入后没收到回复，先去<a href="./#dev-check-2">看看结果到底有没有保存</a>。</p>
+<p>先查调用方的导入和被调用方的导出有没有分别批准。两边对的是接口版本 apiVersion，应用包的版本号一样也未必能互相调用。再看目标后端有没有注册这个方法。</p>
+<p>碰到 APP_AMBIGUOUS，把可选的频道和实例列给用户挑。用户取消就停下。原来绑定的实例失效，也得重新选。只记住了上次的实例，不能替用户把上次的授权一起带过去。</p></section></article></main></html>

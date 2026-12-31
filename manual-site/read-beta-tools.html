@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给几个字加特效、把网页边框藏起来 · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#beta-tools">← 在豹聊手册中阅读</a><article id="beta-tools" class="article"><header><p class="eyebrow">07 &nbsp; / &nbsp; 测试版留档</p><h1>给几个字加特效、把网页边框藏起来</h1><p>下面说的是这份测试版多出来的选项。平时怎么<a href="./#identity">换角色</a>、<a href="./#chat">发消息</a>、<a href="./#apps">放进一个网页</a>，照原来的用法就行。</p></header><section id="beta-tools-1"><h2>只想让一句话里的几个字发光</h2><p>正式版已经能<a href="./#use-b04">给选中的字加效果</a>。测试版还能套用模板。切到富文本，选中正文里的几个字，点【文字演出】，从【平台特效】或【世界特效】挑一个模板，点【应用文字效果到选区】。想去掉效果，重新选中那几个字，点【清除选区文字效果】。要让整行字幕出现在大家的屏幕上，另看<a href="./#beta-tools-3">特效文字的播放范围</a>。</p>
+<p>找不到团里刚导入的模板？请世界管理员进【世界管理】→【界面与扩展】→【文字演出管理器】→【管理特效】。聊天里用的是【富文本文字特效】，舞台上的大字用【演出特效文字】。看看模板放对了没有。</p>
+<figure data-shot="template-home"><button type="button" class="shot" aria-label="放大查看测试版 · 世界管理里的界面与扩展，打开管理特效"><img width="405" height="119" src="img/template-home.png?v=66532b749b01498a" decoding="async" alt="测试版 · 世界管理里的界面与扩展，打开管理特效" loading="lazy"><svg viewBox="0 0 405 119" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="304" y="51" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="304" y="51" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(272.0 62.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="272.0" cy="62.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="272.0" y="66.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g></svg></button><figcaption><small>测试版 · 世界管理里的界面与扩展</small><span><i>1</i>打开管理特效</span></figcaption></figure>
+<p>导入同名模板会多出一份，原来的还在。<strong>新导入的那份默认停用</strong>，先看预览，确认来源和脚本可信，再点【启用】。只看样式预览，看不出脚本运行后的全部效果。平台关掉世界样式后，世界模板也不会生效。</p>
+<figure data-shot="template-types"><button type="button" class="shot" aria-label="放大查看测试版 · 文字演出管理器里点新建，聊天里的选中文字，舞台上的整行字幕"><img width="258" height="197" src="img/template-types.png?v=89d760534d9f64ca" decoding="async" alt="测试版 · 文字演出管理器里点新建，聊天里的选中文字，舞台上的整行字幕" loading="lazy"><svg viewBox="0 0 258 197" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="94" y="59" width="106" height="36" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="94" y="59" width="106" height="36" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(62.0 77.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="62.0" cy="77.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="62.0" y="81.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="94" y="99" width="106" height="36" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="94" y="99" width="106" height="36" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(62.0 117.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="62.0" cy="117.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="62.0" y="121.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>测试版 · 文字演出管理器里点新建</small><span><i>1</i>聊天里的选中文字</span><span><i>2</i>舞台上的整行字幕</span></figcaption></figure>
+<p>只是暂时不用，先停用就好。停用或删除后，用过它的消息会恢复成普通文字，正文还在。打算自己做，可以看<a href="./#G39">模板示例</a>。</p></section><section id="beta-tools-2"><h2>想让网页看起来像桌面上的小工具</h2><p>先按<a href="./#apps">频道应用</a>的步骤把网页打开。在浮窗的【呈现设置】里，选【悬浮组件】会一起打开透明、无框、越界 15% 和【仅展示】。做个计时器摆在旁边很方便。要在网页里点开始和暂停，记得把交互改回【可交互】。</p>
+<figure data-shot="float-set" data-flow="panel"><button type="button" class="shot" aria-label="放大查看测试版 · 管理员新建网页控件时的共用设置，套用悬浮组件，窗口变成无框，仅展示会穿透点击"><img width="420" height="256" src="img/float-set.png?v=ffb94b7e93d93940" decoding="async" alt="测试版 · 管理员新建网页控件时的共用设置，套用悬浮组件，窗口变成无框，仅展示会穿透点击" loading="lazy"><svg viewBox="0 0 420 256" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="279" y="38" width="56" height="20" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="279" y="38" width="56" height="20" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(247.0 48.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="247.0" cy="48.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="247.0" y="52.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="210" y="104" width="36" height="36" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="210" y="104" width="36" height="36" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(178.0 122.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="178.0" cy="122.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="178.0" y="126.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="167" y="180" width="50" height="36" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="167" y="180" width="50" height="36" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(135.0 198.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="135.0" cy="198.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="135.0" y="202.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>测试版 · 管理员新建网页控件时的共用设置</small><span><i>1</i>套用悬浮组件</span><span><i>2</i>窗口变成无框</span><span><i>3</i>仅展示会穿透点击</span></figcaption></figure>
+<ul>
+<li><strong>点一下却点到了后面的聊天？</strong> 【仅展示】会让点击、触摸和滚轮都穿过去。无框后找不到操作栏，到【浮窗管理】点【编辑】。想先把标题栏和操作找回来，点【恢复标准】。位置跑偏了用【重置位置】。</li>
+<li><strong>图案露出了边框，点它却没反应？</strong> 【越界展示】只让画面伸出去，能点的范围还是原先的窗口。网页自己画的底色也不会跟着窗口变透明。</li>
+<li><strong>同一个网页，别人看到的样子没变？</strong> 浮窗和固定面板的个人设置分开存在这个浏览器里。同一个控件开的几个浮窗共用一份。管理员改【频道成员共用】时，还能【单独覆盖固定面板设置】。想跟回频道的设置，选【恢复默认】。</li>
+</ul>
+<figure data-shot="web-override" data-flow="panel"><button type="button" class="shot" aria-label="放大查看测试版 · 固定面板要单独设置时，勾选后再改下方的呈现选项"><img width="461" height="257" src="img/web-override.png?v=895306f264c7a840" decoding="async" alt="测试版 · 固定面板要单独设置时，勾选后再改下方的呈现选项" loading="lazy"><svg viewBox="0 0 461 257" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="63" width="164" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="40" y="63" width="164" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 78.0) rotate(0) scale(0.875 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="78.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="82.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g></svg></button><figcaption><small>测试版 · 固定面板要单独设置时</small><span><i>1</i>勾选后再改下方的呈现选项</span></figcaption></figure>
+<p>网页本身要登录、或者不允许嵌入时，先单独打开原网址。小剧场里的网页组件要到组件上调【可交互】，舞台边缘以外的画面会被裁掉。自己做网页可以看<a href="./#G38">详细说明</a>。</p>
+<p>自己做浮窗时，把按钮和输入框放在安全区 safeArea 里面，往外伸的部分留给装饰。老版工具包可能还没有 viewport，记得给普通窗口留一套摆法。用工具修改面板时，panel.update 里的 presentation 会整组替换，想保留的外观选项也要一并带上。</p></section><section id="beta-tools-3"><h2>开场字幕只想先试给自己看，怎么放给全团？</h2><p>能看到【特效文字】入口时，从【更多跑团功能】打开它。先选【个人特效】，建一条短的。填好名字和正文，点【布局】，挑【中央标题】或【底部字幕】，用【在实际屏幕上框选】拖出范围，再点【在屏幕上预览】。个人特效放在本机，只有自己能看到。</p>
+<figure data-shot="text-scope"><button type="button" class="shot" aria-label="放大查看测试版 · 先试给自己看，世界特效可发给团友，个人特效只在本机"><img width="668" height="245" src="img/text-scope.png?v=e7a114b4c9c5ed1c" decoding="async" alt="测试版 · 先试给自己看，世界特效可发给团友，个人特效只在本机" loading="lazy"><svg viewBox="0 0 668 245" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="156" y="108" width="64" height="29" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="156" y="108" width="64" height="29" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(124.0 122.5) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="124.0" cy="122.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="124.0" y="127.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="448" y="108" width="64" height="29" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="448" y="108" width="64" height="29" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(416.0 122.5) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="416.0" cy="122.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="416.0" y="127.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>测试版 · 先试给自己看</small><span><i>1</i>世界特效可发给团友</span><span><i>2</i>个人特效只在本机</span></figcaption></figure>
+<p>最后几个字还没出来就消失了？先看逐字出现的时间提示。可以让节奏自动适配，也可以把长句拆成两条。试好再保存。</p>
+<figure data-shot="subtitle-type"><button type="button" class="shot" aria-label="放大查看测试版 · 新建特效后点布局，放在画面中间，像字幕一样贴近下方"><img width="439" height="146" src="img/subtitle-type.png?v=13b195a63f21ae69" decoding="async" alt="测试版 · 新建特效后点布局，放在画面中间，像字幕一样贴近下方" loading="lazy"><svg viewBox="0 0 439 146" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="85" y="45" width="78" height="37" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="85" y="45" width="78" height="37" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(53.0 63.5) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="53.0" cy="63.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="53.0" y="68.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="237" y="45" width="78" height="37" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="237" y="45" width="78" height="37" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(205.0 63.5) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="205.0" cy="63.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="205.0" y="68.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>测试版 · 新建特效后点布局</small><span><i>1</i>放在画面中间</span><span><i>2</i>像字幕一样贴近下方</span></figcaption></figure>
+<p><strong>先看清要放给谁。</strong> 世界管理员可以把个人特效【另存为世界特效】，转到【世界特效】选【当前频道】或【整个世界】，核对【播放给】后再播放。要提前收场，在世界特效里停止现场播放。【本机暂时隐藏特效文字】只管自己这块屏幕。</p>
+<figure data-shot="text-target"><button type="button" class="shot" aria-label="放大查看测试版 · 播放前核对范围，仅在这台设备隐藏，当前频道或整个世界，新建一条"><img width="680" height="255" src="img/text-target.png?v=cd330aafeb4f142f" decoding="async" alt="测试版 · 播放前核对范围，仅在这台设备隐藏，当前频道或整个世界，新建一条" loading="lazy"><svg viewBox="0 0 680 255" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="44" y="48" width="598" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="44" y="48" width="598" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 63.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="63.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="67.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="59" y="133" width="64" height="36" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="59" y="133" width="64" height="36" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(27.0 151.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="27.0" cy="151.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="27.0" y="155.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="596" y="199" width="36" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="596" y="199" width="36" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(564.0 210.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="564.0" cy="210.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="564.0" y="214.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>测试版 · 播放前核对范围</small><span><i>1</i>仅在这台设备隐藏</span><span><i>2</i>当前频道或整个世界</span><span><i>3</i>新建一条</span></figcaption></figure></section><section id="beta-tools-4"><h2>小剧场里的字幕，怎么跟换景一起走？</h2><p>能编辑舞台时，选中场景里的特效文字，点【编辑文字与演出】。先用【本地预览】试位置。<strong>【现场播放】会把效果放到现场</strong>，要收掉就点【现场停止】。停掉自己的预览不会替全场停播。</p>
+<p>要接在换景后面，在序列里加特效文字步骤，选好目标场景和文字。用【单步预览】看这一条，或【从此步预览文字】看后面的字幕。提示当前场景没有可用的特效文字，先核对场景，再检查那条文字有没有被停用或删除。</p></section></article></main></html>

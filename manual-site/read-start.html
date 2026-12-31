@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>想自己搭个豹聊，怎么开始？ · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#start">← 在豹聊手册中阅读</a><article id="start" class="article"><header><p class="eyebrow">05 &nbsp; / &nbsp; 站长与服务器管理</p><h1>想自己搭个豹聊，怎么开始？</h1><p>如果只是想当 GM，朋友已经给了你能用的豹聊地址，直接<a href="./#gm">去建世界</a>就行，不用再搭一个站。想自己管账号、存数据、决定什么时候更新，再往下看。</p>
+<aside><b>第一次开站，先别把地址发出去！</b>新数据库里第一个注册的人会成为平台管理员。先让站点只对自己开放，自己注册好，再考虑请朋友进来。</aside></header><section id="start-1"><h2>用的是海豹云或其他托管服务</h2><p>打开你买服务时用的控制台，找到这台豹聊，看看装的是哪一版、从哪个地址登录、备份去哪儿拿。用这个地址登录，点右上角的头像，看看有没有【平台管理】。如果只有【世界管理】，改服务器的事还得找站长。</p>
+<p>不同家的面板长得不一样。以后想搬家，记得提前问一句，数据库、上传的文件和配置能不能都带走。</p></section><section id="start-2"><h2>在 Windows 上先给自己试用</h2><p>从<a target="_blank" rel="noreferrer noopener" href="https://github.com/kagangtuya-star/sealchat/releases/tag/20261220-ec0f8dc">本版发行页</a>下载适合自己系统和处理器的服务端压缩包。单独建个能存文件的文件夹，把压缩包里的东西全部解到这里。别只把程序单独拖出来，旁边的文件也要用。</p>
+<p>双击 <code>sealchat-server.exe</code>。第一次用默认设置，在<strong>这台电脑</strong>的浏览器里打开 <code>http://localhost:3212/</code>。以前改过地址或端口，就按自己的设置来。</p>
+<p>看到登录页，注册好自己的账号，进世界大厅，点右上角头像。能看到【平台管理】，就找到站长用的菜单啦。</p>
+<figure data-shot="admin" data-flow="panel"><button type="button" class="shot" aria-label="放大查看站长的头像菜单，打开平台管理"><img width="376" height="258" src="img/admin.png?v=fa8a6211d1e756ea" decoding="async" alt="站长的头像菜单，打开平台管理" loading="lazy"><svg viewBox="0 0 376 258" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="156" y="108" width="64" height="42" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="156" y="108" width="64" height="42" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(124.0 129.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="124.0" cy="129.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="124.0" y="133.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g></svg></button><figcaption><small>站长的头像菜单</small><span><i>1</i>打开平台管理</span></figcaption></figure>
+<aside><b>把这个地址发给朋友，怎么打不开？</b>localhost 指的就是打开网页的那台设备。朋友点开，找的也是他们自己的电脑。</aside>
+
+<p>要让朋友也能进来，接着看<a href="./#admin-1">该把哪个地址发给玩家</a>。</p></section><section id="start-3"><h2>用 Linux 或 Docker 怎么办？</h2><p>下载的是 Linux 压缩包，完整解压后在里面运行 <code>./sealchat-server</code>，程序需要有执行权限。看启动时显示的端口，在服务器上试着打开登录页。</p>
+<p>打算重启后也一直用，记下是哪个用户、在哪个目录、用什么命令启动的，以及用过的环境变量和数据目录。否则下回换个地方启动，可能会以为以前的团全没了。</p>
+<p>用 Docker 的话，先看<a href="./#docker">两份配置的区别</a>。命令和配置示例都在<a href="./#G05">这版的部署说明</a>里。同一个目录只开一份豹聊，别一边开着服务一边又手动启动一次。</p></section></article></main></html>

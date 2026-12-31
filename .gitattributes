@@ -2,3 +2,6 @@
 /handbook/**/*.md text eol=lf
 /handbook/**/*.txt text eol=lf
 /handbook/images/*.png binary
+/manual-site/** -text
+/showcase/manual-pages.mjs text eol=lf
+/.github/workflows/manual-pages.yml text eol=lf

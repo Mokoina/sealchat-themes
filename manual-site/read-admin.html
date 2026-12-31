@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>站搭好了，怎么让朋友进来？ · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#admin">← 在豹聊手册中阅读</a><article id="admin" class="article"><header><p class="eyebrow">05 &nbsp; / &nbsp; 站长与服务器管理</p><h1>站搭好了，怎么让朋友进来？</h1><p>点右上角头像，进【平台管理】。上面那排标签没显示全，往旁边滚一滚。改地址和登录方式之前，记一下原来填的是什么，万一进不去了还知道怎么改回来。</p>
+<figure data-shot="admin-start"><button type="button" class="shot" aria-label="放大查看平台管理，查看基本设置，进入用户管理"><img width="1118" height="75" src="img/admin-start.png?v=bef5af9c7c534c46" decoding="async" alt="平台管理，查看基本设置，进入用户管理" loading="lazy"><svg viewBox="0 0 1118 75" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="12" y="22" width="64" height="29" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="12" y="22" width="64" height="29" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(108.0 36.5) rotate(180) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="108.0" cy="36.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="108.0" y="41.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="330" y="22" width="64" height="29" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="330" y="22" width="64" height="29" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(298.0 36.5) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="298.0" cy="36.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="298.0" y="41.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>平台管理</small><span><i>1</i>查看基本设置</span><span><i>2</i>进入用户管理</span></figcaption></figure></header><section id="admin-1"><h2>两个地址，哪个发给玩家？</h2><p>要给朋友发网址，看【基本设置】里的【可访问地址】。另一个【服务地址】管的是豹聊程序在哪个地址、端口等人连进来，改完按提示重启。</p>
+<p>如果外面还有一层帮你转发请求的服务（反向代理），或者用了【子路径设置】，看看发给玩家的地址是不是少了一截。开头的 http 或 https、域名、端口和后面的路径都算。证书装在代理上，就去代理那边查。交给豹聊管的，去【IP证书管理】看。</p>
+<p>自己这台能登进去以后，换另一台设备试试。请 GM 发个短时邀请，看看地址里有没有混进 localhost，点进去能不能聊天、看图。要是登录页开得好好的，一聊天就重连，看看代理有没有把聊天用的实时连接也转过去。</p></section><section id="admin-2"><h2>能注册账号，怎么还不能开团？</h2><p>【基本设置】里的【开放注册】决定新用户能不能自己注册。再看看注册时要不要填站点邀请码。GM 发的是入团邀请，不能拿去当注册用的邀请码。</p>
+<p>账号已经能用了，想让普通用户自己开团，还要看【允许非平台管理员创建新世界】。改完用普通账号试一下，站长自己的菜单会多一些。</p>
+<figure data-shot="world-switch"><button type="button" class="shot" aria-label="放大查看平台基本设置里的两项权限，允许普通用户建世界，允许查看状态监测"><img width="710" height="163" src="img/world-switch.png?v=5d15e4cdf018594f" decoding="async" alt="平台基本设置里的两项权限，允许普通用户建世界，允许查看状态监测" loading="lazy"><svg viewBox="0 0 710 163" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="36" y="27" width="116" height="43" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="36" y="27" width="116" height="43" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 48.5) rotate(0) scale(0.75 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="48.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="53.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="36" y="85" width="116" height="43" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="36" y="85" width="116" height="43" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 106.5) rotate(0) scale(0.75 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="106.5" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="111.2" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>平台基本设置里的两项权限</small><span><i>1</i>允许普通用户建世界</span><span><i>2</i>允许查看状态监测</span></figcaption></figure></section><section id="admin-3"><h2>想让用户自己找回密码</h2><p>先去【基本设置】填好发邮件用的设置，点【测试 SMTP】，给自己寄一封试试。收到了，说明站点能寄信。要让大家找回密码，还差两件事。</p>
+<figure data-shot="mail-test"><button type="button" class="shot" aria-label="放大查看平台基本设置里的发信测试，找到测试 SMTP，填测试邮箱，发一封验证"><img width="524" height="155" src="img/mail-test.png?v=dbd39748da5b64e4" decoding="async" alt="平台基本设置里的发信测试，找到测试 SMTP，填测试邮箱，发一封验证" loading="lazy"><svg viewBox="0 0 524 155" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="41" y="43" width="116" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="41" y="43" width="116" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 56.0) rotate(0) scale(0.90625 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="56.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="60.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="173" y="35" width="224" height="42" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="173" y="35" width="224" height="42" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(285.0 109.0) rotate(-90) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="285.0" cy="109.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="285.0" y="113.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="423" y="45" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="423" y="45" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(512.0 56.0) rotate(180) scale(0.78125 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="512.0" cy="56.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="512.0" y="60.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>平台基本设置里的发信测试</small><span><i>1</i>找到测试 SMTP</span><span><i>2</i>填测试邮箱</span><span><i>3</i>发一封验证</span></figcaption></figure>
+<ul>
+<li>
+<p>站点正在用的配置里，要打开邮箱认证 <code>emailAuth.enabled</code>。验证码用的是 <code>emailNotification.smtp</code> 里的发信设置。【启用邮件提醒】管的是未读提醒，光开这个还不够。</p>
+</li>
+<li>
+<p>找回密码的账号得绑过邮箱。站长收到测试邮件，不能说明每位玩家都绑好了。</p>
+</li>
+</ul>
+<p>让新配置生效后，用一个绑过邮箱的测试账号退出登录，看看有没有【忘记密码】，再走一遍<a href="./#account-2">找回步骤</a>。没开邮箱认证时，页面会让你联系管理员。</p></section><section id="admin-4"><h2>玩家也收不到邮件，站长能帮忙重置吗？</h2><p>能走邮箱找回，优先让玩家自己操作。确实需要站长帮忙，先私下确认是账号本人。别在群里要密码、验证码或整张后台截图。</p>
+<aside><b>等本人在线、能马上接手再重置。</b>这一版后台重置用的是固定的临时密码。别把临时密码发到群里，重置后请本人马上登录，换成自己的密码。</aside>
+
+<p>约好以后，去【用户管理】按用户名找到账号。点【详情】再对一遍，确定没找错人，才给这个账号重置。</p>
+<p>连站长自己都进不去了？先看<a href="./#repair">程序到底连的是哪个数据库</a>，别为了拿回管理员权限另建空库。</p></section><section id="use-d01"><h2>一个账号要暂时停用，还是彻底删除？</h2><p>去【平台管理】→【用户管理】核对账号。暂时不让对方登录，停用就够了。确定要删，先停用，再把名下还在使用的世界转交给接手人，确认对方能管理。</p>
+<p>删除会移除账号与世界、频道的关系，还会移除该用户上传的音频。先查正在使用的音乐和音效。已经发过的聊天不会跟着全部消失。</p></section><section id="use-d05"><h2>证书改完没变，或一放音乐聊天就卡，先看哪儿？</h2><p>先看大家访问的网址由谁提供证书。前面有代理负责加密连接，到代理那边核对。豹聊自己负责时，打开【平台管理】→【IP证书管理】，先读公网 IP 证书签发限制，核对地址再申请。若提示等待重启，约好时间重启，回来同时看运行状态和浏览器显示的证书。</p>
+<p>如果上传文件、放音乐或开语音时才卡，到【基本设置】找聊天优先限流。按服务器实际出口带宽设置，改前改后各试一次同时发消息和传文件，别直接套用别的站点的带宽值。</p></section></article></main></html>

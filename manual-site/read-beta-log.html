@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOG 能只去掉指令和图片吗？PDF 换行怎么调？ · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#beta-log">← 在豹聊手册中阅读</a><article id="beta-log" class="article"><header><p class="eyebrow">07 &nbsp; / &nbsp; 测试版留档</p><h1>LOG 能只去掉指令和图片吗？PDF 换行怎么调？</h1><p>正式版的<a href="./#export">导出聊天记录</a>和<a href="./#log">排一本 LOG</a>是两个入口。这里说的是测试版 LOG 工作台里的选项。</p></header><section id="beta-log-1"><h2>想留点数、留台词，去掉指令和表情图</h2><p>请能管理来源的人打开【章节与来源】。只有一段来源的，点章节就能改。有好几段的，先点进这次要改的【来源片段】。看到【来源只读】，请世界管理员来操作。</p>
+<ul>
+<li>【移除掷骰指令】会滤掉成员单独发的一行掷骰命令。骰子机器人回的结果还在。</li>
+<li>【移除图片】会去掉消息里的图片和图片表情。图旁边写的字会留下，只有图的那条可能整条消失。角色头像和排版时手工加的插图照常保留。</li>
+</ul>
+<figure data-shot="log-filter"><button type="button" class="shot" aria-label="放大查看测试版 · 章节与来源里的筛选，去掉掷骰指令，去掉图片，按角色筛选"><img width="812" height="210" src="img/log-filter.png?v=06dc958921499edc" decoding="async" alt="测试版 · 章节与来源里的筛选，去掉掷骰指令，去掉图片，按角色筛选" loading="lazy"><svg viewBox="0 0 812 210" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="473" y="44" width="108" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="473" y="44" width="108" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(441.0 59.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="441.0" cy="59.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="441.0" y="63.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="73" y="72" width="80" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="73" y="72" width="80" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(41.0 87.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="41.0" cy="87.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="41.0" y="91.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="57" y="106" width="614" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="57" y="106" width="614" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(25.0 119.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="25.0" cy="119.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="25.0" y="123.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>测试版 · 章节与来源里的筛选</small><span><i>1</i>去掉掷骰指令</span><span><i>2</i>去掉图片</span><span><i>3</i>按角色筛选</span></figcaption></figure>
+<p>等草稿保存后，拿一条图文混排的消息对照预览和原频道。要把图放回来，回到同一片段取消勾选。<strong>这两个筛选不会改聊天原文。</strong> 看到【编辑原消息】就要当心了，那里改正文会写回聊天。</p>
+<p>能改时间却看不到这两个勾选框？还得看服务器是否支持来源筛选。只是想让某一句不入书，可以<a href="./#use-a03">从本 LOG 排除</a>。</p>
+<p>本来跟在图片后面的边注挪了位置？如果整条消息被滤掉，挂在它上面的元素会跟到前一条仍显示的消息后面。前面已经没消息，就排到片段开头。草稿里原来跟的是哪条还记着，先取消筛选看一眼，再决定要不要手动挪。发布和导出前也要翻一下这一页。</p></section><section id="beta-log-2"><h2>预览正好一页，导出的 PDF 怎么多了一行？</h2><p>先挑一段带标题、角色名和长对白的内容，打开 PDF 导出窗口，看有没有列出正在用的系统字体。电脑上有的字体，服务器上可能没有。生成后再看【PDF 字体提示】，对照提示找出可能被替换的字体。</p>
+<p>回工作台的【页面】，先把字体选成平台字体，再勾【统一使用平台字体】。角色名默认跟着页面字体走，勾上后，标题、页眉页脚等处的系统字体也会一起换。正文里单独选的字体、注音和样式包自带的字体会保留。 图里还是系统字体，所以这个选项是灰的。换好字体还点不了，再看自己能不能编辑这本 LOG。</p>
+<figure data-shot="log-font" data-flow="panel"><button type="button" class="shot" aria-label="放大查看测试版 · 页面里的字体设置，先选平台字体再勾选，核对字号，核对行高"><img width="336" height="246" src="img/log-font.png?v=340500e64b1ef4f3" decoding="async" alt="测试版 · 页面里的字体设置，先选平台字体再勾选，核对字号，核对行高" loading="lazy"><svg viewBox="0 0 336 246" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="136" y="72" width="136" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="136" y="72" width="136" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(104.0 87.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="104.0" cy="87.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="104.0" y="91.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="50" y="127" width="68" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="50" y="127" width="68" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(18.0 140.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="18.0" cy="140.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="18.0" y="144.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="50" y="179" width="68" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="50" y="179" width="68" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(18.0 192.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="18.0" cy="192.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="18.0" y="196.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>测试版 · 页面里的字体设置</small><span><i>1</i>先选平台字体再勾选</span><span><i>2</i>核对字号</span><span><i>3</i>核对行高</span></figcaption></figure>
+<p>再导一次同一小段，翻到刚才挤出一行的位置。只有某几个字不对，就查那一段自己的字体。整页都有问题，再请站长<a href="./#services-3">检查 PDF 服务和字体</a>。</p>
+<p>长篇导到一半等得久，先看任务状态。遇到单段渲染超时，能继续拆小的段落会自动拆开重试。任务还在跑就不用再提交。最后仍提示某一段超时，把段号和耗时告诉站长，方便对照【PDF 导出】里的【单段超时（秒）】。</p></section></article></main></html>

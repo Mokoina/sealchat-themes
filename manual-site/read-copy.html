@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>备份、换服务器和升级 · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><main class="plain-guide"><a href="./#copy">← 在豹聊手册中阅读</a><article id="copy" class="article"><header><p class="eyebrow">05 &nbsp; / &nbsp; 站长与服务器管理</p><h1>备份、换服务器和升级</h1><p>搬完家，账号登得上，几年前的图却全打不开了，这就很头疼。趁旧站还能用，挑一个老团，记下一段聊天的日期，再找一张上传的图或一段音频。搬完就拿它们来试。</p></header><section id="copy-1"><h2>哪些东西得一起带走？</h2><ol>
+<li>记下旧站用的版本、从哪个文件夹启动、怎么启动、读哪份配置。单独用到的密钥、证书和代理配置也要放在安全的地方。</li>
+<li>账号和聊天存在哪儿？用本地 SQLite 还是单独的 PostgreSQL 或其他数据库？用容器可以对着<a href="./#docker">这张表</a>找。独立数据库要另外备份。</li>
+<li>图片和声音呢？找找 <code>data</code>、<code>sealchat-data</code>、<code>static</code> 和自己指定过的其他目录。用对象存储的，还要记下存储桶、谁能读和访问域名。只备份配置，远处的图片可不会跟着过来。</li>
+</ol></section><section id="copy-2"><h2>后台下了个 ZIP，够了吗？</h2><p>通常还不够。进【平台管理】，在【备份与储存优化】里点【数据备份】，看看备份做完了没、存在哪儿。</p>
+<figure data-shot="backup-status"><button type="button" class="shot" aria-label="放大查看数据备份，手动发起备份，刷新查看结果，核对存储位置"><img width="532" height="198" src="img/backup-status.png?v=049810f5ed6a32ad" decoding="async" alt="数据备份，手动发起备份，刷新查看结果，核对存储位置" loading="lazy"><svg viewBox="0 0 532 198" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="40" y="56" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="40" y="56" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(12.0 67.0) rotate(0) scale(0.875 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="12.0" cy="67.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="12.0" y="71.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="124" y="56" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="124" y="56" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(220.0 67.0) rotate(180) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="220.0" cy="67.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="220.0" y="71.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="197" y="94" width="150" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="197" y="94" width="150" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(165.0 109.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="165.0" cy="109.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="165.0" y="113.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>数据备份</small><span><i>1</i>手动发起备份</span><span><i>2</i>刷新查看结果</span><span><i>3</i>核对存储位置</span></figcaption></figure>
+<p>这个版本自带的备份按 SQLite 来做，主要收数据库文件和配置，有配套日志和共享内存文件时也会带上。打开 ZIP 看一眼实际有哪些。<strong>附件、音频、外部数据库和对象存储还得另存。</strong> 包里可能带着站点密钥，别整个发给人看。</p></section><section id="copy-3"><h2>开始搬家</h2><p>约好停服的时间，暂停写入，试过备份能打开再搬。Windows 停服后可以把原目录整个留好。Linux 还要看看新站用哪个账号启动、能不能读写搬来的文件、启动目录对不对。换了系统，程序也要换成新系统能用的那份。新包里的示例配置别盖到原配置上。</p>
+<p>先在另一套目录和数据库里试恢复，别让新旧站一起收机器人等外部服务的消息。用老账号进团，看看玩家能进哪些分窗，翻翻旧记录，试试图、声音、字体和团录导出。重启后还能找到这些，再安排大家换地址。新站没试好之前，旧站要留着，万一有问题还能回去。</p></section><section id="copy-4"><h2>只升级程序</h2><p>进【版本检测与更新】看清要装的版本和更新说明。拿备份在一套单独的环境里试着升一次，没问题再约时间给正式站升级。</p>
+<p><strong>旧程序不一定读得懂升级后的数据库。</strong> 真要退回去，程序、配置、数据要能配套。尤其要留意升级后大家新跑的记录，直接盖回旧备份会把这些一起盖掉。</p></section><section id="use-d02"><h2>自动备份会留几份？为什么本机找不到刚做的备份？</h2><p>在【备份与储存优化】→【数据备份】开启自动备份。最小间隔只限制自动备份，临时想备一份仍可以手动操作。轮换时会按保留数量处理，设成一份就只留最新的，历史保护也留不住更早的版本。</p>
+<figure data-shot="retention" data-flow="portrait"><button type="button" class="shot" aria-label="放大查看数据备份，保留多少份，多久备一次"><img width="428" height="358" src="img/retention.png?v=733b54471678acaa" decoding="async" alt="数据备份，保留多少份，多久备一次" loading="lazy"><svg viewBox="0 0 428 358" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="156" y="224" width="116" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="156" y="224" width="116" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(124.0 237.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="124.0" cy="237.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="124.0" y="241.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="156" y="108" width="116" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="156" y="108" width="116" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(124.0 121.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="124.0" cy="121.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="124.0" y="125.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g></svg></button><figcaption><small>数据备份</small><span><i>1</i>保留多少份</span><span><i>2</i>多久备一次</span></figcaption></figure>
+<p>选【备份至 S3】时，备份先在本机生成，上传成功后本地那份会移除，上传失败会留在本机。按备份时间去实际保存的位置找，取回一份试着打开，核对数据库和配置。聊天附件还要按各自的存放位置另行保留。</p></section><section id="use-d18"><h2>换存储、升版本，怎样知道到底换好了没有？</h2><p>在【备份与储存优化】→【对象存储（S3）】保存新位置。更换服务地址、存储桶或本机目录后，按提示重启，再打开【存储迁移】。先试传一张新图，核对它实际存在哪儿。再点开一张旧图。之前的附件还得<a href="./#copy-5">单独迁移</a>，旧图、旧音频都能读到之前，保留原存储。</p>
+<p>准备升级时，到【版本检测与更新】对照当前版本、更新通道、目标系统和平台。查看可用版本和安装是两步。要用正式版，就先认准正式通道，留好配套的程序、配置和数据，再安排停服安装。</p></section><section id="copy-5"><h2>测试连接成功了，为什么新图还写在本地？</h2><p>【备份与储存优化】里的【测试连接】会试当前表单填的存储桶能不能读写，<strong>不会保存这份配置</strong>。保存后如果页面提示要重启，等站点重新启动，再看【当前运行状态】里的【实际写入位置】。选了【优先 S3，失败回退本地】，远端写不了时，新文件仍可能留在本机。</p>
+<p>要搬旧文件，先备份。打开【存储迁移】，核对【迁移类型】和【目标存储】，先关着【删除源文件】，点【模拟运行】。分清能迁的、失败的和跳过的各有多少。模拟结果只供核对，旧附件还没搬过去。 图片附件的【删除源文件】可能默认开着，记得先关掉。【模拟运行】点不了，先看配置是否还等着重启，刷新预览，核对有没有待迁移的文件。</p>
+<figure data-shot="storage-safe" data-flow="panel"><button type="button" class="shot" aria-label="放大查看迁移前先核对，确认目标，关闭删除源文件，这里没有待迁移文件，模拟运行是灰的"><img width="450" height="351" src="img/storage-safe.png?v=684190b926c64591" decoding="async" alt="迁移前先核对，确认目标，关闭删除源文件，这里没有待迁移文件，模拟运行是灰的" loading="lazy"><svg viewBox="0 0 450 351" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="66" y="42" width="116" height="26" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="66" y="42" width="116" height="26" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(34.0 55.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="34.0" cy="55.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="34.0" y="59.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="186" y="213" width="48" height="30" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="186" y="213" width="48" height="30" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(154.0 228.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="154.0" cy="228.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="154.0" y="232.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">2</text></g><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="196" y="275" width="64" height="22" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="196" y="275" width="64" height="22" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(164.0 286.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="164.0" cy="286.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="164.0" y="290.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">3</text></g></svg></button><figcaption><small>迁移前先核对</small><span><i>1</i>确认目标</span><span><i>2</i>关闭删除源文件</span><span><i>3</i>这里没有待迁移文件，模拟运行是灰的</span></figcaption></figure>
+<p>正式搬过以后，挑一张旧图、一段旧音乐和一个新上传的文件分别打开。看到失败项，先保留两边的文件，按类型查原因。<strong>别为省一步就勾【删除源文件】</strong>，它会在目标写入并校验成功后删除对应的原文件。</p></section></article></main></html>

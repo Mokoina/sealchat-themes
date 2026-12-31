@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>豹聊手册 · 纸上剧场工坊</title>
+<link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><script defer src="reader.js?v=6ac30ee4043f7ed8"></script></head><body>
+<div class="top"><div class="bar">
+<a class="brand" href="#home" aria-label="豹聊手册首页">
+<svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#205e5b"/>
+<g stroke="#fff9e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 30q3-2 7 0t7 0 7 0 5 0M11 34q3-2 7 0t7 0 7 0M17 27l1.7-10h6L27 27M16 17h11M18 16v-5h7v5M16.5 11 21.5 7l5 4zM14 13 7 11m7 4-6 2m21-4 6-2m-6 4 5 2"/>
+<path d="M21.5 20v3" stroke="#f5b888" stroke-width="2"/></g></svg>豹聊手册</a>
+<nav class="tabs" aria-label="快捷入口"><a href="#home">首页</a><a href="#features">查功能</a><a href="#pl">玩家入门</a><a href="#gm">GM 开团</a><a href="#missing">常见问题</a></nav>
+<div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12.4 12.4 5 5"/></svg>
+<input type="search" autocomplete="off" placeholder="搜功能、问题或编号" aria-label="搜索手册" id="q" maxlength="240"><div id="found" aria-live="polite" hidden></div></div>
+<a class="back-workshop" href="../" aria-label="返回工坊"><span aria-hidden="true">←</span> 返回工坊</a>
+</div></div>
+<div id="manual-status" role="status" hidden></div><div id="copy-tip" role="status" hidden></div>
+<main class="layout"><nav class="menu" aria-label="知识库目录">
+<button type="button" id="toggle" aria-expanded="false" aria-controls="links">阅读目录<span>展开目录 ＋</span></button>
+<div id="links">
+<a class="mainlink" href="#home">00　手册首页</a>
+<div id="library"></div>
+<div id="moreindex"><a class="mainlink" href="#features">09　功能索引</a></div>
+<div class="actions">
+<label><input id="compact" type="checkbox" checked>紧凑配图</label>
+<label><input id="marks" type="checkbox" checked>显示图片标注</label>
+</div>
+<p class="note">点图放大，点编号直达对应位置。<br>豹聊原生深色界面</p>
+<p class="note">正式版 20261220-ec0f8dc<br>测试差异仅见第七章</p>
+</div></nav>
+<div class="pages">
+<div id="home" class="sheet">
+<header class="cover">
+<div><div class="eyebrow">豹聊使用指南 &nbsp; / &nbsp; 正式版</div>
+<h1><span>第一次用豹聊？</span></h1>
+<p>收到邀请就从玩家篇开始，准备带团就看 GM 篇。想找某个按钮？试试搜「怎么换头像」或「怎么找回线索」。</p></div>
+<svg class="port" viewBox="0 0 218 152" role="img" aria-label="海边的灯塔">
+<circle cx="150" cy="56" r="41" fill="#f0d8b7"/>
+<g fill="none" stroke="#477369" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 112H212M34 130h43m8 0h42m27 0h38m-92 10h28m-120-18h32m18 0h58m15 0h32m5 0h39M32 43l19 7 12-13M61 27l11 3 7-7M29 77l-4 20h46L43 86z"/>
+<path d="M8 112l17-12 12 2 15-2 18 12m9 0 26-11 16 1 18-13 33 7 27 16" fill="#b8ccc1"/>
+<path d="M126 95l11-51h22l11 52-24-5z" fill="#fffcf4"/><path d="M137 51l23 3 3 11-29-4zM131 72l34 5 2 11-39-5z" fill="#be5845" stroke="none"/>
+<path d="M131 44h34v-5h-34zM137 39V26h22v13M132 26l16-12 16 12zM148 14V8M145 39V26m7 0v13M128 31 84 21m42 16L41 64m127-30 34-7M168 38l42 15"/>
+</g></svg>
+</header>
+<div class="begins"><a href="#pl"><small>玩家 · PL</small><b>第一次参加跑团 <span>→</span></b>从邀请链接到第一颗骰子</a><a href="#gm"><small>主持人 · GM</small><b>第一次在豹聊开团 <span>→</span></b>建立世界、准备分窗和邀请</a></div>
+<div class="find-head"><h2>按功能查找</h2><a href="#features">查看功能索引 <span aria-hidden="true">→</span></a></div>
+<div class="fast"><a href="#identity-2">同步角色</a><a href="#tools-3">分屏</a><a href="#give-2">分发秘密线索</a><a href="#stage">搭小剧场</a><a href="#log">制作 LOG</a><a href="#access">进不了团</a><a href="#docker">Docker 搬家</a><a href="#versions">版本差异</a></div>
+<div class="fast extras"><a href="#errors">按报错原句查</a><a href="#assets">模板和示例</a><a href="#ops">配置与维护参数</a><a href="#refs">技术原文</a></div>
+<h2>按章节阅读</h2><div id="directory"></div>
+</div>
+<div id="features" class="sheet" hidden>
+<header>
+<p class="eyebrow">09 &nbsp; / &nbsp; 功能索引</p>
+<h1>这个按钮在哪儿？</h1>
+<p>记得名字就用上面的搜索框。想看看聊天页右上角那排按钮都能做什么，选「聊天工具栏」。</p>
+</header>
+<nav id="choose-group" aria-label="按用途查功能"></nav>
+<p id="group-hint" aria-live="polite"></p>
+<div id="destinations"></div>
+</div>
+<div id="errors" class="sheet" hidden><header><p class="eyebrow">06 &nbsp; / &nbsp; 常见问题与故障排查</p>
+<h1>按报错原句找办法</h1><p>粘贴提示里最特别的几个字，点下面的蓝字就能看处理步骤。这里也收录了不同版本的提示用词。</p>
+<input class="match" type="search" aria-label="筛选报错原句" placeholder="比如，邀请码无效" autocomplete="off"></header>
+<div id="phrases"></div><a href="#contact">还是没解决？看看怎样说明问题 →</a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="sheet" id="refs" hidden><p class="eyebrow">08 &nbsp; / &nbsp; 开发者中心</p><h1>技术原文速查</h1>
+<p>这里可以查阅技术文档。旧文和测试版资料已单独标出。动手前记得看一眼版本，文档里的示例要按自己站点的情况来改。</p><div id="ref-list"></div>
+<details><summary>上游来源与许可</summary><p>SealChat · kagangtuya-star/sealchat。各份文档标有来源版本，许可正文如下。</p><pre id="license"></pre></details></div>
+<div class="sheet" id="ref-reader" hidden><a href="#refs">← 技术原文速查</a><header><p class="eyebrow" id="ref-mode"></p><h1 id="ref-title"></h1><p id="ref-src"></p><div id="ref-jump"></div></header><div id="ref-text"></div></div>
+<nav class="bottom"><a id="next"></a><button id="share-page">复制链接</button><a id="back">回到开头 ↑</a></nav>
+</div></main>
+<dialog id="zoom" aria-label="放大图片"><div class="modalbar"><button id="toggleMarks">隐藏标注</button><button id="close">关闭 ×</button></div><div id="big"></div><div id="caption"></div></dialog>
+</body></html>
