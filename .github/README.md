@@ -2,6 +2,10 @@
 
 为每一个故事，装点独属于它的舞台。
 
+**[豹聊手册](../handbook/README.md)**　·　[第一次参加跑团](../handbook/guides/pl.md)　·　[第一次在豹聊开团](../handbook/guides/gm.md)　·　[查功能](../handbook/features.md)　·　[查报错](../handbook/questions.md)
+
+在 GitHub 里点开上面的图文教程，点图可以放大。想先试试掷骰和切换主题，可以去[豹聊主站](https://sealchat-themes.pages.dev/)。
+
 这里是独立维护的 SealChat 社区作品仓库。浏览预览、查看使用说明或投稿，请前往[纸上剧场工坊](https://sealchat-themes.pages.dev/guest/)或[备用入口](https://sealchat-themes.mokoina.workers.dev/guest/)。豹聊程序和文档见[豹聊项目仓库](https://github.com/kagangtuya-star/sealchat)。
 
 ## 作品目录

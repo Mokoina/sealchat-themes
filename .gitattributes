@@ -1,0 +1,4 @@
+/.github/README.md text eol=lf
+/handbook/**/*.md text eol=lf
+/handbook/**/*.txt text eol=lf
+/handbook/images/*.png binary
