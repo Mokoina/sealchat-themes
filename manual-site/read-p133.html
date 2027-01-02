@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux、Docker 与数据库 · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=36ad26afae64f09d"><main class="plain-guide"><a href="./#p133">← 在豹聊手册中阅读</a><article id="p133" class="article"><header><p class="eyebrow">05 &nbsp; / &nbsp; 搭建、访问与站点账户</p><h1>Linux、Docker 与数据库</h1><p>直接运行 Linux 程序和用 Docker 都可以搭站。先确定以后把配置、聊天记录和上传文件放在哪里。老站搬家时还要查它用的是 SQLite 还是单独的数据库。</p></header><section id="p133-1"><h2>直接运行 Linux 包</h2><p>下载与系统架构相符的程序包，完整解压。用准备长期运行豹聊的账号进入解压目录，在终端运行下方命令。如果提示没有执行权限，先检查文件类型和该账号的执行权限。</p><div class="example"><div><button type="button" class="copy">复制</button></div><pre tabindex="0">./sealchat-server</pre></div><p>看到监听地址后，在服务器上打开对应端口。默认访问 http://localhost:3212/。退出前台程序会停服，要长期运行就把工作目录、账号、配置路径和启动参数一起交给服务管理器。具体目录和启动方式见<a href="./#G05">部署指南</a>。</p></section><section id="p133-2"><h2>Docker 初次安装先选一套配置</h2><div class="lesson-tree"><strong>先看配置文件跟谁放在一起</strong><pre>普通版
+├─ docker-compose.yml
+└─ config/
+　 └─ config.yaml
+
+生产版
+├─ docker-compose.prod.yml
+└─ config.yaml</pre></div><p>下方示例用普通 Compose 配置，默认采用 SQLite。用 docker-compose.prod.yml 的站点要额外准备 PostgreSQL。两个示例的配置文件位置不同。先看正在用的 Compose 文件里映射了什么，再决定把配置放到哪一层。</p><p>在启动前确认端口没有直接对外开放。先完成管理员注册，再用另一台设备试邀请。更新时保留原来的挂载位置和数据库。</p><p>用普通版时，目录可以这样放。配置在 config 文件夹里，另外几项按实际挂载位置准备。</p><div class="example"><div><button type="button" class="copy">复制</button></div><pre tabindex="0">sealchat/
+  docker-compose.yml
+  config/config.yaml
+  data/
+  sealchat-data/
+  static/</pre></div><p>生产版通常把 docker-compose.prod.yml 和 config.yaml 放在同一层，另有 PostgreSQL 数据卷。<a href="./#docker-1">普通版启动命令</a>　<a href="./#docker-3">生产版配置和数据库</a></p><p>启动后用 docker compose ps 查容器状态和端口。运行正常时，用映射到宿主机的端口打开登录页。搬过来的站点应能用原账号登录。</p></section><section id="docker-1"><h2>第一次用普通版怎么装？</h2><p>用 <code>docker-compose.yml</code> 新装时，在它旁边建一个 <code>config</code> 文件夹，把同版的 <code>config.docker.yaml.example</code> 复制进去，副本改名叫 <code>config.yaml</code>。最后应该是 <code>config/config.yaml</code>。已经有同名文件的话，保留原配置，对照样例补需要的字段。</p><div class="lesson-tree"><strong>普通版第一次启动前，展开 config 核对文件名</strong><pre>安装目录/
+├─ docker-compose.yml
+├─ config.docker.yaml.example
+└─ config/
+　 └─ config.yaml</pre></div>
+<p>示例里的 <code>latest</code> 会变，先看看准备启动的镜像是不是你想装的版本。</p>
+<p>确定这是新站、数据放对了地方、暂时只有自己能进，再到 Compose 文件所在目录打开终端。</p>
+<ol>
+<li>
+<p>用 <code>docker compose up -d</code> 启动。</p>
+</li>
+<li>
+<p>用 <code>docker compose ps</code> 看容器有没有跑起来，按显示的端口打开登录页。</p>
+</li>
+<li>
+<p>没起来的话，用 <code>docker compose logs --tail 80 sealchat</code> 看最近的报错。发给别人求助前，记得把里面的密码和密钥遮好。</p>
+</li>
+</ol></section><section id="docker-2"><h2>在服务器上找哪个文件夹？</h2><div class="table"><table>
+<thead>
+<tr>
+<th>服务器上的位置</th>
+<th>在容器里看到的位置</th>
+<th>里面有什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>./config</td>
+<td>/app/config</td>
+<td>环境变量 SEALCHAT_CONFIG_PATH 指向 /app/config/config.yaml</td>
+</tr>
+<tr>
+<td>./data</td>
+<td>/app/data</td>
+<td>默认 SQLite 的 chat.db、导出及运行数据</td>
+</tr>
+<tr>
+<td>./sealchat-data</td>
+<td>/app/sealchat-data</td>
+<td>上传的附件、音频等本地资源</td>
+</tr>
+<tr>
+<td>./static</td>
+<td>/app/static</td>
+<td>本地静态资源</td>
+</tr>
+</tbody>
+</table></div>
+<p>老站有时是把单个文件放到 <code>/app/config.yaml</code>。改成上面这种接入整个文件夹的方式，原来的文件不会自己搬过去。先暂停写入、做好备份，对过新旧配置，再切换路径。</p></section><section id="docker-3"><h2>生产版的配置文件和独立数据库</h2><p><code>docker-compose.prod.yml</code> 用的是旁边的 <code>./config.yaml</code>，容器里看到的是 <code>/app/config.yaml</code>。它还给 PostgreSQL 单独留了一块存数据的地方，叫 <code>postgres_data</code>，在容器里对应 <code>/var/lib/postgresql/data</code>。实际卷名的前面可能带着项目名。</p>
+<p><strong>只拷走上面的文件夹，带不走独立数据库里的账号、世界和聊天记录。</strong> 看看配置里的 <code>dbUrl</code>，再确认运行中的豹聊连的确实是这个库。用数据库自己的备份办法把它单独备好，另找一个空库试着恢复。远程数据库和存图用的对象存储也要分别备份，搬完还得能读。</p></section></article></main></html>

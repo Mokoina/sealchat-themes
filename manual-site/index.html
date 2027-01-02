@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>豹聊手册 · 纸上剧场工坊</title>
-<link rel="stylesheet" href="paper.css?v=7cf5440ed321a703"><script defer src="reader.js?v=6ac30ee4043f7ed8"></script></head><body>
+<link rel="stylesheet" href="paper.css?v=36ad26afae64f09d"><script defer src="reader.js?v=28b8cb6d4958e65e"></script></head><body>
 <div class="top"><div class="bar">
 <a class="brand" href="#home" aria-label="豹聊手册首页">
 <svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#205e5b"/>
 <g stroke="#fff9e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M8 30q3-2 7 0t7 0 7 0 5 0M11 34q3-2 7 0t7 0 7 0M17 27l1.7-10h6L27 27M16 17h11M18 16v-5h7v5M16.5 11 21.5 7l5 4zM14 13 7 11m7 4-6 2m21-4 6-2m-6 4 5 2"/>
 <path d="M21.5 20v3" stroke="#f5b888" stroke-width="2"/></g></svg>豹聊手册</a>
-<nav class="tabs" aria-label="快捷入口"><a href="#home">首页</a><a href="#features">查功能</a><a href="#pl">玩家入门</a><a href="#gm">GM 开团</a><a href="#missing">常见问题</a></nav>
+<nav class="tabs" aria-label="快捷入口"><a href="#home">首页</a><a href="#features">查功能</a><a href="#pl">玩家入门</a><a href="#gm">GM 开团</a><a href="#p151">常见问题</a></nav>
 <div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12.4 12.4 5 5"/></svg>
 <input type="search" autocomplete="off" placeholder="搜功能、问题或编号" aria-label="搜索手册" id="q" maxlength="240"><div id="found" aria-live="polite" hidden></div></div>
 <a class="back-workshop" href="../" aria-label="返回工坊"><span aria-hidden="true">←</span> 返回工坊</a>
@@ -15,22 +15,22 @@
 <main class="layout"><nav class="menu" aria-label="知识库目录">
 <button type="button" id="toggle" aria-expanded="false" aria-controls="links">阅读目录<span>展开目录 ＋</span></button>
 <div id="links">
-<a class="mainlink" href="#home">00　手册首页</a>
+<a class="mainlink" href="#home">00　首页</a>
 <div id="library"></div>
 <div id="moreindex"><a class="mainlink" href="#features">09　功能索引</a></div>
 <div class="actions">
-<label><input id="compact" type="checkbox" checked>紧凑配图</label>
+<label><input id="textOnly" type="checkbox">只看文字</label><label><input id="compact" type="checkbox" checked>紧凑配图</label>
 <label><input id="marks" type="checkbox" checked>显示图片标注</label>
 </div>
 <p class="note">点图放大，点编号直达对应位置。<br>豹聊原生深色界面</p>
-<p class="note">正式版 20261220-ec0f8dc<br>测试差异仅见第七章</p>
+<p class="note">正式版 20261220-ec0f8dc<br>2027.01.02 定稿 · 测试版单列</p>
 </div></nav>
 <div class="pages">
 <div id="home" class="sheet">
 <header class="cover">
 <div><div class="eyebrow">豹聊使用指南 &nbsp; / &nbsp; 正式版</div>
 <h1><span>第一次用豹聊？</span></h1>
-<p>收到邀请就从玩家篇开始，准备带团就看 GM 篇。想找某个按钮？试试搜「怎么换头像」或「怎么找回线索」。</p></div>
+<p>收到邀请，从 PL 篇开始。准备开团，跟着 GM 篇做。自己搭站看<a href="#begin">站长入门</a>，已经会用可以挑一项<a href="#lab">进阶练习</a>。</p></div>
 <svg class="port" viewBox="0 0 218 152" role="img" aria-label="海边的灯塔">
 <circle cx="150" cy="56" r="41" fill="#f0d8b7"/>
 <g fill="none" stroke="#477369" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -40,75 +40,26 @@
 <path d="M131 44h34v-5h-34zM137 39V26h22v13M132 26l16-12 16 12zM148 14V8M145 39V26m7 0v13M128 31 84 21m42 16L41 64m127-30 34-7M168 38l42 15"/>
 </g></svg>
 </header>
-<div class="begins"><a href="#pl"><small>玩家 · PL</small><b>第一次参加跑团 <span>→</span></b>从邀请链接到第一颗骰子</a><a href="#gm"><small>主持人 · GM</small><b>第一次在豹聊开团 <span>→</span></b>建立世界、准备分窗和邀请</a></div>
+<div class="begins"><a href="#pl"><small>玩家 · PL</small><b>第一次参加跑团 <span>→</span></b>从邀请链接到第一颗骰子</a><a href="#gm"><small>主持 · GM</small><b>第一次在豹聊开团 <span>→</span></b>建立世界、准备分窗和邀请</a></div>
 <div class="find-head"><h2>按功能查找</h2><a href="#features">查看功能索引 <span aria-hidden="true">→</span></a></div>
-<div class="fast"><a href="#identity-2">同步角色</a><a href="#tools-3">分屏</a><a href="#give-2">分发秘密线索</a><a href="#stage">搭小剧场</a><a href="#log">制作 LOG</a><a href="#access">进不了团</a><a href="#docker">Docker 搬家</a><a href="#versions">版本差异</a></div>
+<div class="fast"><a href="#identity-2">同步角色</a><a href="#tools-3">分屏</a><a href="#give-2">分发秘密线索</a><a href="#p111">搭小剧场</a><a href="#p124">制作 LOG</a><a href="#p151">进不了团</a><a href="#docker-4">Docker 搬家</a><a href="#p171">版本差异</a></div>
 <div class="fast extras"><a href="#errors">按报错原句查</a><a href="#assets">模板和示例</a><a href="#ops">配置与维护参数</a><a href="#refs">技术原文</a></div>
 <h2>按章节阅读</h2><div id="directory"></div>
 </div>
 <div id="features" class="sheet" hidden>
 <header>
 <p class="eyebrow">09 &nbsp; / &nbsp; 功能索引</p>
-<h1>这个按钮在哪儿？</h1>
-<p>记得名字就用上面的搜索框。想看看聊天页右上角那排按钮都能做什么，选「聊天工具栏」。</p>
+<h1>按功能查找</h1>
+<p>展开一组看完整教程。记得按钮名，可以直接搜索，或在下方的「聊天工具栏」里找。</p>
 </header>
-<nav id="choose-group" aria-label="按用途查功能"></nav>
+<div class="by-topic"><details><summary>日常使用</summary><div><strong>账号、登录与消息提醒</strong><div><a href="#p021">注册、登录与换设备</a><a href="#p022">手机浏览器与安卓 App</a><a href="#p023">消息提醒、系统推送与未读摘要</a></div></div><div><strong>界面、常规设置与外观</strong><div><a href="#p013">界面入口、工具栏与版本号</a><a href="#p031">常规设置逐项查</a><a href="#p032">个人外观、字体与聊天装扮</a><a href="#p033">世界主题、界面包和脚本</a><a href="#p034">输入统计与排行榜</a></div></div><div><strong>聊天、消息和搜索</strong><div><a href="#p041">场内外切换与身份映射</a><a href="#p048">实时广播、输入提示与沉默</a><a href="#p042">回复、插话、撤回与输入历史</a><a href="#p043">悄悄话、私聊与暗骰</a><a href="#p044">图片、画廊和表情</a><a href="#p045">消息搜索、收藏与定位</a><a href="#p046">讨论区</a><a href="#p047">快捷命令与快速备选</a></div></div></details><details><summary>开团与协作</summary><div><strong>世界、频道与权限</strong><div><a href="#p051">创建世界、大厅、成员与所有权</a><a href="#p052">邀请与旁观链接</a><a href="#p053">进入频道、新建频道与子频道</a><a href="#p054">分窗、权限和复制频道</a><a href="#p055">公告、置顶和确认</a><a href="#p056">分屏、跨世界和频道收藏</a></div></div><div><strong>角色、豹骰与人物卡</strong><div><a href="#p061">角色身份、NPC 与跨频道同步</a><a href="#p062">豹骰接入与频道绑定</a><a href="#p063">BOT 角色资料</a><a href="#p064">人物卡、角色卡绑定与徽章</a><a href="#p065">内置掷骰、检定和默认骰</a><a href="#p066">3D 骰子与骰子堆</a></div></div><div><strong>术语、线索与便签</strong><div><a href="#p071">术语词库与高亮</a><a href="#p072">线索箱、发放与回收</a><a href="#p073">线索画板与协作</a><a href="#p074">便签、计时和推送</a></div></div></details><details><summary>创作、演出与团录</summary><div><strong>富文本、嵌入窗与频道应用</strong><div><a href="#p081">富文本、注音与消息嵌入</a><a href="#p082">文字动效与节奏命令</a><a href="#p083">频道嵌入窗与推送</a><a href="#p084">频道应用与布局工作台</a></div></div><div><strong>音乐、音效与演出</strong><div><a href="#p091">FFmpeg 与音频工作台</a><a href="#p092">音效板与混音</a><a href="#p093">演出管理器与屏幕效果</a><a href="#p094">屏幕画板与演示</a></div></div><div><strong>AI、战报与语音朗读</strong><div><a href="#p101">AI 服务配置与个人模型</a><a href="#p102">描写润色</a><a href="#p105">战报总结与展示频道</a><a href="#p103">语音合成 TTS 与角色音色</a><a href="#p104">AI Agent 只读访问</a></div></div><div><strong>小剧场与回访</strong><div><a href="#p111">小剧场入口、激活与画中画</a><a href="#p112">立绘、差分与对话框</a><a href="#p113">房间包与 CCFOLIA</a><a href="#p114">场景、分组与图层</a><a href="#p115">组件、动作与随机表</a><a href="#p116">特效层与触发</a><a href="#p117">文字面板与固定组件</a><a href="#p118">录制、回访与分享</a></div></div><div><strong>聊天记录、归档与 LOG</strong><div><a href="#p121">导出、批量导出与染色</a><a href="#p122">导入 QQ、CCF 与豹聊记录</a><a href="#p123">归档与找回</a><a href="#p124">LOG 建书、取材与拼接</a><a href="#p125">样式、插图与协作校对</a><a href="#p126">PDF、传统导出与分享</a></div></div></details><details><summary>站点搭建与维护</summary><div><strong>搭建、访问与站点账户</strong><div><a href="#p131">选择搭建方案与下载程序</a><a href="#p132">Windows 首次启动</a><a href="#p133">Linux、Docker 与数据库</a><a href="#p134">外部访问、域名和反向代理</a><a href="#p135">注册、邮件和管理员恢复</a></div></div><div><strong>存储、维护与平台服务</strong><div><a href="#p141">S3 对象存储与 COS 配置</a><a href="#p142">备份、搬家与恢复</a><a href="#p143">版本更新与回退</a><a href="#p144">平台字体、模板与资源管理</a><a href="#p145">运行配置、状态与性能</a></div></div></details><details><summary>排错与参考</summary><div><strong>故障排查与反馈</strong><div><a href="#p151">进不去、找不到、点不动</a><a href="#p152">保存冲突、超时与容量</a><a href="#p153">反馈与截图</a></div></div><div><strong>开发与技术参考</strong><div><a href="#p161">制作模板和主题</a><a href="#p162">频道应用开发</a><a href="#p163">消息桥接、授权与工具</a><a href="#p164">技术原文索引</a></div></div><div><strong>版本对照与测试版留档</strong><div><a href="#p171">版本对照与转正说明</a><a href="#p172">测试版的文字演出与网页</a><a href="#p173">测试版的聊天、个人设置与讨论区</a><a href="#p174">测试版的 LOG 与 PDF</a></div></div></details></div><h2 class="by-action">按按钮找操作</h2><nav id="choose-group" aria-label="按用途查功能"></nav>
 <p id="group-hint" aria-live="polite"></p>
 <div id="destinations"></div>
 </div>
 <div id="errors" class="sheet" hidden><header><p class="eyebrow">06 &nbsp; / &nbsp; 常见问题与故障排查</p>
 <h1>按报错原句找办法</h1><p>粘贴提示里最特别的几个字，点下面的蓝字就能看处理步骤。这里也收录了不同版本的提示用词。</p>
 <input class="match" type="search" aria-label="筛选报错原句" placeholder="比如，邀请码无效" autocomplete="off"></header>
-<div id="phrases"></div><a href="#contact">还是没解决？看看怎样说明问题 →</a></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<div id="phrases"></div><a href="#p153">还是没解决？看看怎样说明问题 →</a></div>
 
 <div class="sheet" id="refs" hidden><p class="eyebrow">08 &nbsp; / &nbsp; 开发者中心</p><h1>技术原文速查</h1>
 <p>这里可以查阅技术文档。旧文和测试版资料已单独标出。动手前记得看一眼版本，文档里的示例要按自己站点的情况来改。</p><div id="ref-list"></div>

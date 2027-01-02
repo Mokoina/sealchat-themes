@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>反馈与截图 · 豹聊手册</title><link rel="stylesheet" href="paper.css?v=36ad26afae64f09d"><main class="plain-guide"><a href="./#p153">← 在豹聊手册中阅读</a><article id="p153" class="article"><header><p class="eyebrow">06 &nbsp; / &nbsp; 故障排查与反馈</p><h1>反馈与截图</h1><p>把发生问题的位置、做了什么和实际看到的结果放在一起。能在空频道重现时，用一句没有剧情的内容就够了。</p></header><section id="p153-1"><h2>一段可以直接照着填的反馈</h2><p>要找豹聊版本号，先看<a href="./#versions-1">版本号在哪儿</a>。下面这段可以复制到准备反馈的地方，按自己的情况逐行补上。进不去某个频道，写清同一账号能不能进大厅，GM 和普通成员看到的按钮可能不同。</p><div class="example"><div><button type="button" class="copy">复制</button></div><pre tabindex="0">设备、浏览器和豹聊版本
+所在页面和账号身份
+依次点过的按钮
+原本希望看到什么
+实际结果和报错原文
+发生时间，换频道后是否一样</pre></div><p>附图时保留按钮、选中的选项和报错。<a href="./#contact-2">截图前遮住哪些内容</a></p></section><section id="contact-1"><h2>只有一个频道不能导出，怎样写反馈？</h2><p>“今晚九点左右，用电脑浏览器登录，身份是普通成员。在大厅点<b>【导出记录】</b>→<b>【新建导出】</b>可以选时间，换到分窗就提示‘无权限导出该频道’。GM 在同一分窗可以导出。”</p><p>这条反馈已经能看出差别出在频道和身份上。请 GM 先核对<a href="./#scope-2">分窗成员和导出权限</a>。只有手机这样时，再补一句用的是浏览器还是安卓客户端。</p></section><section id="contact-2"><h2>截图发出去之前</h2><p>只截出问题的那一小块就够了。遮掉邀请地址、账号编号、邮箱、密钥和真实聊天。分窗里到底说了什么不用贴出来，写成「甲看得到，乙看不到」就好。日志也只摘报错附近几行。频道应用和外站登录的问题还可以看<a href="./#dev-check-1">接入排查</a>。</p>
+<p>例如报告<a href="./#roll-2">人物卡按钮变灰</a>，只留下提示和【重新验证】按钮就够了。</p><figure data-shot="sheet-retry"><button type="button" class="shot" aria-label="放大查看GM 调好 BOT 后，点重新验证"><img width="396" height="111" src="img/68efc4fdee11aa311a7e.png?v=56ca69db9071eff9" decoding="async" alt="GM 调好 BOT 后，点重新验证" loading="lazy"><svg viewBox="0 0 396 111" aria-hidden="true"><g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<rect x="308" y="32" width="56" height="20" rx="6" stroke="#fff" stroke-width="4"/>
+<rect x="308" y="32" width="56" height="20" rx="6" stroke="#ea4937" stroke-width="2.3"/>
+<path fill="#ea4937" stroke="white" stroke-width="1.2" transform="translate(276.0 42.0) rotate(0) scale(1.0 1)" d="M6 -2.6H21v-4l9 6.6-9 6.6v-4H6z"/>
+<circle cx="276.0" cy="42.0" r="10" fill="#cb3525" stroke="white" stroke-width="1.6"/>
+<text x="276.0" y="46.7" font-family="Arial,sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">1</text></g></svg></button><figcaption><small>GM 调好 BOT 后</small><span><i>1</i>点重新验证</span></figcaption></figure></section></article></main></html>

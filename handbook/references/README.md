@@ -1,4 +1,4 @@
-[返回手册](../README.md)　·　[查功能](../features.md)　·　[模板与下载](../guides/dev-art.md#assets)　·　[配置和参数](../guides/repair.md#ops)
+[返回手册](../README.md)　·　[查功能](../features.md)　·　[模板与下载](../guides/p161.md#assets)　·　[配置和参数](../guides/p145.md#ops)
 
 # 技术参考
 
@@ -68,4 +68,4 @@
 
 收录自 [SealChat](https://github.com/kagangtuya-star/sealchat)。上游技术资料附 [MIT 许可](LICENSE.txt)。保留正文中的版本背景和示例。站内链接已转到对应章节，未收录的代码与附件指向上游。
 
-[返回手册](../README.md)　·　[查功能](../features.md)　·　[模板与下载](../guides/dev-art.md#assets)　·　[配置和参数](../guides/repair.md#ops)
+[返回手册](../README.md)　·　[查功能](../features.md)　·　[模板与下载](../guides/p161.md#assets)　·　[配置和参数](../guides/p145.md#ops)
